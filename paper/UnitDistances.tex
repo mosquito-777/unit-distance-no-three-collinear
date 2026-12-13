@@ -1,0 +1,755 @@
+% Compile twice with XeLaTeX. Bibliography embedded for offline builds.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr}
+\geometry{left=28mm,right=28mm,top=26mm,bottom=25mm,headheight=15pt,headsep=7mm}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\definecolor{petrol}{HTML}{005E63}
+\definecolor{slate}{HTML}{455469}
+\usepackage[colorlinks,linkcolor=petrol,citecolor=petrol,urlcolor=petrol,
+pdftitle={More than n log n unit distances with no three points collinear}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Unit distances with no three points collinear}
+\fancyhead[R]{\small\sffamily\color{slate}Discrete geometry}
+\fancyfoot[L]{\small\sffamily\color{slate}Preprint \enspace\textbar\enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\color{petrol}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt plus 1pt}
+\linespread{1.055}
+\raggedbottom
+\clubpenalty=8000\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\FN}{\mathbf F}
+\newcommand{\CN}{\mathbf C}
+\newcommand{\NN}{\mathbf N}
+\newcommand{\XN}{\mathbf X}
+\newcommand{\YN}{\mathbf Y}
+\newcommand{\RN}{\mathbf R}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\casehead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\begin{document}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont More than \(n\log n\) unit distances\\with no three points collinear\par}
+\medskip
+\begin{abstract}
+For every sufficiently large integer \(n\) we construct \(n\) points with rational
+coordinates in the plane, no three on a line, that determine at least
+\(c n\log n\sqrt{\log\log n}\) unordered pairs at distance one, for an absolute
+constant \(c>0\). This proves the conjecture attributed to Erd\H{o}s that the
+number of such pairs in the real plane can exceed every constant multiple of
+\(n\log n\). The conclusion holds for every sufficiently large size and already
+over the rationals. Our construction assigns unit vectors to simultaneous
+changes of nine bits in a Boolean cube. The changes are indexed by lines
+through three layers of ternary words. Three Laurent monomials with product
+one allow a linear representation whose values on these changes are products
+of three linear fractions. We rule out collinearity by comparing two poles,
+reducing an identity modulo two and bounding the roots of a cubic. On a full
+cube we obtain precisely the prescribed unit pairs. We give explicit constants
+and describe a verification in Lean.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Unit distances, discrete geometry, rational points, Boolean cube\\
+\textbf{Mathematics Subject Classification (2020)}\quad 52C10, 05D99
+
+\section{Introduction}
+For \(K=\Q\) or \(\R\), let \(u_K(n)\) be the maximum number of unordered
+pairs at Euclidean distance one among \(n\) points of \(K^2\) with no three
+collinear. This maximum exists. A parabola supplies admissible sets of every
+size, and the count is an integer between zero and \(\binom n2\).
+Throughout, \(\log\) denotes the natural logarithm.
+
+\begin{theorem}\label{t:main}
+For every integer \(n\ge 2\,097\,152\),
+\[
+ u_{\R}(n)\ \ge\ u_{\Q}(n)\ \ge\
+ \frac{n\log n\sqrt{\log\log n}}{424\,673\,280}.
+\]
+\end{theorem}
+
+Erd\H{o}s and Purdy \cite[Theorem 2]{EP} established a lower bound of
+order \(n\log n\) under the restriction on lines. Brass, Moser and Pach
+\cite[\S5.5, p.~214]{BMP} record the conjecture of Erd\H{o}s that
+\(\limsup_{n\to\infty}u_{\R}(n)/(n\log n)=\infty\).
+Eppstein \cite{Epp} recently discussed the planar question in terms of
+surpassing the hypercube construction. Theorem~\ref{t:main} gives the
+following stronger form of the conjectured divergence.
+\begin{corollary}\label{c:div}
+For \(K=\Q\) and \(K=\R\), one has
+\(\displaystyle\lim_{n\to\infty}u_K(n)/(n\log n)=+\infty\).
+\end{corollary}
+\begin{proof}
+For \(n\) above the threshold the quotient is bounded below by
+\(\sqrt{\log\log n}/424\,673\,280\), which tends to infinity.
+\end{proof}
+
+The elementary baseline also works in \(\Q^2\). Given a finite configuration,
+adjoin a copy translated by a rational unit vector. A coincidence excludes
+one vector, and a mixed collinearity excludes the intersection of a line
+with the unit circle. The parametrization
+\(((1-t^2)/(1+t^2),2t/(1+t^2))\), \(t\in\Q\), supplies infinitely many
+choices. Starting from one point, \(m\) doublings give \(2^m\) points and at
+least \(m2^{m-1}\) unit pairs. Padding the largest such set of size at most
+\(n\) gives the same order for every large \(n\).
+
+For unrestricted planar sets, the constructions discussed in
+\cite{Alon,Sawin} give power improvements over the classical grid bound.
+Those results allow collinear triples. The computational study of rational
+point sets in \cite{Rodis} does not impose the line restriction either.
+The rational-angle condition of \cite{SSZ} concerns directions, distinct
+from requiring rational coordinates. For another use of the doubling
+construction in the study of distance multiplicities, see \cite[\S4]{CDL}.
+We impose no restriction on cocircular points. Our estimates do not determine the optimal order of \(u_{\R}\).
+
+A useful comparison is the theorem of Herman and Pakianathan
+\cite[Theorem~1.1]{HP}. When distinct unit directions, taken up to sign,
+are linearly independent over \(\Q\), the maximum equals the maximum
+edge count on \(n\) vertices of a hypercube, of order \(n\log n\).
+Here the directions may be dependent. The key is to realize many such
+dependencies while keeping every triple noncollinear.
+
+\paragraph{Strategy.}
+In a cube of dimension \(M\), a prescribed change on nine bits gives
+\(2^{M-9}\) pairs. To beat the hypercube we need substantially more than
+\(M\) different changes. Our family has about \(M\sqrt D/36\) of them, where
+\(D\) is of order \(\log M\). The difficulty is to respect the linear
+relations among their difference vectors while excluding all collinear
+triples. We first solve these constraints over a function field. Only
+finitely many conditions then have to survive specialization.
+
+\section{Words, masks and the finite construction}\label{s:masks}
+Fix \(D\ge1\), an integer \(r\) with \(r^2\ge D\), and a set \(\cE\) of
+\(D\) coordinates from
+\(\{1,\ldots,r\}\times\{r+1,\ldots,2r\}\).
+To \(e=(i,j)\) attach \(I_e=\{i,j,-i-j\}\). Let \(\Lambda\) contain the
+labels of the \emph{whole} rectangle. Its three classes are
+\[
+ [1,r],\qquad [r+1,2r],\qquad [-3r,-r-2]
+\]
+with integer endpoints and integer entries. Thus \(|\Lambda|=4r-1\).
+Every \(I_e\) meets each class once, and its positive labels determine \(e\).
+
+Choose nonnegative integers \(a_0,a_1,a_2\) with sum \(D-1\).
+The sites of layer \(\cP_i\) are the words \(p:\cE\to\{0,1,2\}\) having
+\(a_j+\mathbf 1_{i=j}\) copies of letter \(j\). The layers are disjoint.
+Write \(\cP=\bigcup_i\cP_i\) and \(S=|\cP|\).
+A \emph{line} consists of one wildcard coordinate \(e\) and a fixed word
+off \(e\) with counts \(a_0,a_1,a_2\). Its sites \(p_0,p_1,p_2\) result
+from filling the wildcard by the three letters. We use \(L\) also for
+this set of three sites, and write \(\cL\) for the family of lines.
+Counting by the wildcard and then by incidence gives
+\begin{equation}\label{e:counts}
+ T:=|\cL|=\frac{D!}{a_0!a_1!a_2!},\qquad
+ |\cP_i|=\frac{T}{a_i+1},\qquad M=(4r-1)S .
+\end{equation}
+Indeed a site of layer \(i\) can be marked at any of its \(a_i+1\)
+occurrences of \(i\) to recover a line.
+
+Index a Boolean cube \(\mathcal B\) by \(\cP\times\Lambda\). A line with
+wildcard \(e\) gives the \emph{mask} \(m_L=\mathbf1_{L\times I_e}\).
+A prescribed pair has the form \(b,b+m_L\in\mathcal B\). There are exactly
+\(2^{M-9}\) choices per line. The forward difference has nine positive
+entries, so reversing the pair never gives another mask. Its support
+recovers the three words, their unique differing coordinate, and all fixed
+letters. In particular no unordered pair is counted twice.
+
+\begin{theorem}[Exact realization]\label{t:exact}
+For the parameters above there is an injection \(q:\mathcal B\to\Q^2\)
+whose image has no collinear triple and such that
+\[
+ \|q(a)-q(b)\|=1
+ \quad\Longleftrightarrow\quad
+ b-a=\pm m_L\ \text{for some }L\in\cL .
+\]
+The image has \(2^M\) points and exactly \(T2^{M-9}\) unit pairs.
+\end{theorem}
+
+\subsection{Linear constraints}
+Let \(\cH=\operatorname{span}_{\Q}\{m_L:L\in\cL\}\).
+Partition \(\mathcal B\) by \(a\sim b\) when \(b-a\in\cH\).
+All prescribed pairs are internal to classes. For \(w\in\cH\) the sum of
+\(w_{p,k}\) over a label class at \(p\) has the same value \(N_p\) for each
+of the three classes. The sum of \(N_p\) over one layer has a value \(C\)
+independent of the layer. We also need two more identities.
+\begin{enumerate}
+\item \emph{Letter sums.} For distinct \(i,j\), group sites by the set of
+positions of the remaining letter. In each group the sums of \(N_p\)
+in layers \(i,j\) agree.
+\item \emph{Label sums.} For fixed \(k\), group sites by the restriction of
+their word to the coordinates \(e\) with \(k\notin I_e\). In each group
+the sums of \(w_{p,k}\) over the three layers agree.
+\end{enumerate}
+It suffices to check one mask. It contributes one to each class sum at its
+sites and has one site per layer. Filling the wildcard with \(i\) or \(j\)
+preserves the positions of the remaining letter. If the mask uses \(k\)
+all three words agree off the coordinates carrying \(k\). This proves the
+identities without any independence assumption on the masks.
+\section{A linear representation by rational functions}
+Take independent indeterminates \(Z,h,s,t\). Put \(\K=\Q(Z)\) and
+\(u=t-s\). For \(e\in\cE\) and \(p\in\cP\), write
+\[
+ v_e=\sum_{k\in I_e}Z^k,\qquad
+ X_p=\sum_{k\in\Lambda}w_{p,k}Z^k,\qquad
+ Y_p=\sum_{k\in\Lambda}w_{p,k}(Z^{2k}+2Z^{-k}).
+\]
+The \(v_e\) are distinct since their two positive exponents recover \(e\).
+Also \(X_p\) determines every \(w_{p,k}\) by coefficient extraction.
+For a mask \(m_L\) with wildcard \(e\), the triple \((N_p,X_p,Y_p)\)
+is \((1,v_e,v_e^2)\) at each site of \(L\) and zero elsewhere. Indeed
+the three monomials in \(v_e\) multiply to one. Each product of two is
+the inverse of the third, giving the stated linear expression for the square.
+
+Set \((c_0,c_1,c_2)=(0,1,3)\), and let
+\[
+ x_p=\sum_{e\in\cE}\frac{c_{p(e)}}{h+v_e},
+ \qquad
+ \Pi_i(z)=\prod_{j\ne i}(z+c_i-c_j)=B_i+A_i z+z^2.
+\]
+If \(p\ne q\), take a coordinate \(e\) at which they differ. The coefficient
+of \((h+v_e)^{-1}\) in \(x_p-x_q\) is \(c_{p(e)}-c_{q(e)}\ne0\).
+Thus all \(x_p\) are distinct in \(\K(h)\).
+
+For \(p\in\cP_i\) write \(i(p)=i\) and define
+\[
+\begin{aligned}
+ R_p(u)&=\Pi_i(hu)N_p+u\Pi'_i(hu)X_p+u^2Y_p\\
+ &= B_iN_p+A_i u(hN_p+X_p)+u^2(h^2N_p+2hX_p+Y_p).
+\end{aligned}
+\]
+The map central to the construction is
+\begin{equation}\label{e:F}
+ F_w(s,t)=C+\sum_{p\in\cP}\frac{uR_p(u)}{B_{i(p)}(s-x_p)} .
+\end{equation}
+
+\begin{lemma}\label{l:prod}
+The map \(w\mapsto F_w\) from \(\cH\) to \(\K(h,s,t)\) is \(\Q\)-linear
+and injective. For every line \(L\),
+\begin{equation}\label{e:prod}
+ F_{m_L}(s,t)=\prod_{p\in L}\frac{t-x_p}{s-x_p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Linearity follows term by term. Put \(t=s+u\), treating \(u\) as an
+indeterminate in the coefficient field \(\K(h,u)\) when taking residues
+in \(s\). At \(x_p\) the residue is \(uR_p(u)/B_{i(p)}\). Its coefficients
+successively give \(N_p,X_p,Y_p\), since \(B_i,A_i\ne0\) in all layers.
+Recovering \(X_p\) for every \(p\) recovers \(w\).
+
+For the mask, \(C=1\), and at its three sites \(R_{p_i}(u)=\Pi_i((h+v_e)u)\).
+Also \(x_{p_i}-x_{p_j}=(c_i-c_j)/(h+v_e)\). The residue of the product at
+\(x_{p_i}\) is therefore
+\[
+ u\prod_{j\ne i}\frac{x_{p_i}-x_{p_j}+u}{x_{p_i}-x_{p_j}}
+ =\frac{u\Pi_i((h+v_e)u)}{B_i}.
+\]
+The difference has no finite poles and tends to zero at infinity in \(s\)
+with \(u\) fixed. It is the zero polynomial.
+\end{proof}
+
+Choose an origin \(a_*\) in each nonempty class and assign \(F_{b-a_*}\)
+to vertex \(b\) in that class. Internal differences are now \(F_{b-a}\).
+After specializing \(Z,h\) to reals and \(t=\overline s\), each defined
+factor of \eqref{e:prod} has modulus one. We next ensure that no triple is
+forced to be collinear.
+
+\section{Two consequences of a putative collinearity}
+Let \(a,b,c\) be distinct vertices of one class. Evaluate the linear data on
+\(w=b-a\) and \(w'=c-a\) together, writing
+\[
+ \XN_p=(X_p(w),X_p(w'))^{\mathsf T},\qquad
+ \FN=(F_w,F_{w'})^{\mathsf T}
+\]
+and similarly \(\CN,\NN_p,\YN_p,\RN_p\). Write \(\wedge\) for the determinant
+of two columns. A site is \emph{active} if \(\XN_p\ne0\), equivalently if
+some bit there is changed by one of the differences. At each bit the pair
+of differences is one of
+\begin{equation}\label{e:bits}
+ (0,0),\quad \pm(1,0),\quad \pm(0,1),\quad \pm(1,1).
+\end{equation}
+In particular the two nonzero differences cannot be proportional over
+\(\Q\). Proportionality would force equal support and then equal signs,
+hence \(b=c\).
+
+\begin{lemma}[Binary directions]\label{l:binary}
+At an active \(p\), if \(\XN_p\wedge\YN_p=0\), then \(\XN_p\) lies on a
+coordinate axis or on the diagonal. There is no single one-dimensional
+subspace of \(\K^2\) containing all \(\XN_p,\YN_p\).
+\end{lemma}
+\begin{proof}
+Write \(\XN_p=(f,g)^{\mathsf T}\). Its entries and those of \(\YN_p\)
+are integral Laurent polynomials. Reducing the determinant identity in
+\(\mathbb F_2[Z,Z^{-1}]\) gives
+\[
+ \YN_p\equiv(f^2,g^2)^{\mathsf T},\qquad fg(f+g)=0 .
+\]
+This domain forces \(f=0\), \(g=0\), or \(f=g\) modulo two. Each of
+these conclusions lifts coefficient by coefficient by \eqref{e:bits}.
+In the equality case the two odd coefficients cannot have opposite signs.
+Thus the first assertion holds. A common line would be determined by an
+active site and hence would be one of those three lines. Applying its
+equation to the coefficients at every site would force \(b=a\), \(c=a\)
+or \(b=c\).
+\end{proof}
+
+It remains to rule out the identity
+\begin{equation}\label{e:flat}
+ \FN(s,t)\wedge\FN(t,s)=0 .
+\end{equation}
+For independent \(x,y\) the substitution \(s=x+\mathrm i y\),
+\(t=x-\mathrm i y\) is invertible over \(\Q(\mathrm i)\).
+After a rational specialization the swapped values are complex conjugates.
+For complex differences \(v,w\), the quantity
+\(v\overline w-w\overline v\) is \(-2\mathrm i\) times the real determinant
+of their coordinate columns. Thus \eqref{e:flat} is exactly the symbolic
+obstruction to avoiding collinearity.
+
+Assume \eqref{e:flat}. At two distinct sites \(p,q\), first multiply by
+\((s-x_p)(t-x_q)\), then evaluate at \(s=x_p,\ t=x_q\). All other
+denominators are nonzero there. With \(\delta=x_q-x_p\), the surviving
+factor outside the determinant is \(-\delta^2/(B_{i(p)}B_{i(q)})\ne0\).
+Consequently
+\begin{equation}\label{e:poles}
+ \RN_p(\delta)\wedge\RN_q(-\delta)=0 .
+\end{equation}
+No division by either evaluated column is needed.
+
+\section{Rigidity within a layer}
+\begin{lemma}\label{l:layer}
+Under \eqref{e:flat}, the six columns \(\NN,\XN,\YN\) at two distinct
+active sites of one layer lie on one line through zero in \(\K^2\).
+\end{lemma}
+\begin{proof} Fix the layer \(i\) and the sites \(p,q\). Work in formal Laurent series in \(1/h\) over \(\K\). The coefficient of \(h^{-1}\) in \(x_p\) depends only on the layer. In the notation of \eqref{e:poles},
+\[
+     \delta=O(h^{-2}),\qquad \rho=h\delta\to0,\qquad
+     \delta/\rho=1/h\to0.
+\]
+Here \(\rho\ne0\). We need no control on how many further coefficients of \(\delta\) vanish. Write
+\[
+ (U_0,U_1,U_2)=(\NN_p,\XN_p,\YN_p),\qquad
+ (V_0,V_1,V_2)=(\NN_q,\XN_q,\YN_q).
+\]
+With \(P_0=\Pi_i,\ P_1=\Pi_i',\ P_2=1\), equation \eqref{e:poles} becomes
+\[
+ \sum_{j,k=0}^2 (-1)^k\delta^{j+k}P_j(\rho)P_k(-\rho)
+                    (U_j\wedge V_k)=0. \tag{*}
+\]
+All determinants are independent of \(h\). Let \(j_0,k_0\) be the first indices with \(U_{j_0},V_{k_0}\ne0\), respectively. Divide by \(\delta^{j_0+k_0}\) and take the constant term in \(1/h\). Since all \(P_j(0)\ne0\), these first columns span the same line \(A\).
+
+Suppose some column lies outside \(A\). Let \(a>0\) be the least offset for which \(U_{j_0+a}\) or \(V_{k_0+a}\) lies outside \(A\), ignoring indices out of range. The first total index with a nonzero determinant is \(m=j_0+k_0+a\). Indeed, two strictly positive offsets with sum $a$ are both smaller than $a$, so both columns would lie in $A$. At this index only the pairs
+\[
+                  (j_0+a,k_0),\qquad(j_0,k_0+a)
+\]
+can contribute, and at least one does. Divide $(*)$ by \(\delta^m\). All terms of higher total index are \(O(\delta)=o(\rho)\). To see this algebraically, put $z=1/h$. Setting $z=0$ kills the tail and shows that the constant term of the index-$m$ polynomial vanishes. Now divide by $\rho$ and set $z=0$. Each higher term still has a factor $\delta/\rho=z$. Thus in the polynomial in \(\rho\) at total index \(m\) both the constant and the linear terms must vanish.
+
+A single term cannot do this. For two terms, write \(\ell_j=P_j'(0)/P_j(0)\). The ratio of the linear to the constant coefficient of \(P_j(\rho)P_k(-\rho)\) is \(\ell_j-\ell_k\). The values are determined by
+\[
+\begin{array}{c|c|rrr}
+ i&\Pi_i(z)&\ell_0&\ell_1&\ell_2\\ \hline
+ 0&z^2-4z+3&-4/3&-1/2&0\\
+ 1&z^2-z-2&1/2&-2&0\\
+ 2&z^2+5z+6&5/6&2/5&0
+\end{array}
+\]
+For \(j+k=1,2,3\) the lists are respectively \(\pm(\ell_0-\ell_1)\), \(\ell_0,0,-\ell_0\) and \(\pm\ell_1\), with distinct entries in each list. Hence two nonzero terms cannot cancel to both orders. This contradiction proves the lemma.\end{proof}
+
+Call an active site \emph{aligned} with \(A\), a line through zero in
+\(\K^2\), if its three columns belong to \(A\). In a layer with at least two
+active sites Lemma~\ref{l:layer} aligns all its active sites with a single
+line. Indeed one can keep an active site \(p\) fixed in all comparisons,
+and \(\XN_p\ne0\) determines the line.
+
+\section{A cubic bound and the three cases}\label{s:cases}
+
+\begin{lemma}\label{l:roots}
+Assume \eqref{e:flat}. At most three active sites align with any given
+line \(A\) through zero in \(\K^2\). If \(\CN\in A\), this bound drops
+to two. If in addition all \(\NN_p\in A\), it drops to one.
+\end{lemma}
+\begin{proof}
+Choose a nonzero \(\K\)-linear functional \(\phi:\K^2\to\K\) with
+kernel \(A\), extending scalars as necessary. The polynomial
+\[
+ G(t,\xi)=\phi\bigl(\FN(t,\xi)\bigr)\in\K(h,t)[\xi]
+\]
+has degree at most three. If it were zero, substitute \(\xi=t+u\)
+and take residues in \(t\) with \(u\) indeterminate. By the triangular
+coefficient recovery in Lemma~\ref{l:prod}, all columns would lie in
+\(A\), contradicting Lemma~\ref{l:binary}.
+
+At an aligned active \(p\), multiply \eqref{e:flat} by \(s-x_p\)
+and set \(s=x_p\), now keeping \(t\) free. Cancelling the nonzero scalar
+\((t-x_p)/B_{i(p)}\) gives
+\[
+ \RN_p(t-x_p)\wedge \FN(t,x_p)=0 .
+\]
+The first column is a polynomial along \(A\). It is not identically zero,
+since \(\XN_p\ne0\) and the coefficient system for \(\RN_p\) is triangular.
+It follows that \(G(t,x_p)=0\). These are distinct roots. Furthermore
+\[
+ G(t,t+u)=\phi(\CN)+u\sum_p\frac{\phi(\NN_p)}{t-x_p}+O(u^2),
+\]
+where \(O(u^2)\) denotes a multiple of \(u^2\). The root \(t\), when present,
+is distinct from every \(x_p\). Its multiplicity is at least two under the
+last hypothesis. Counting roots with multiplicity gives the bounds.
+\end{proof}
+
+\begin{lemma}[One site per layer]\label{l:one}
+It is impossible for each layer to have at most one active site.
+\end{lemma}
+\begin{proof}
+At an active site take a nonzero coefficient pair at a label \(k\).
+Equality of the layer sums for that label forces a nonzero pair at one
+site in each other layer. Hence there is exactly one active site per layer.
+Doing this comparison for every label shows that the three arrays of
+coefficient pairs are identical. For every used label, the three sites
+must belong to the same group in the label-sum identity, since there is
+only one nonzero contribution per layer.
+
+Choose a coordinate \(e\) where two of the sites differ. All used labels
+must belong to \(I_e\), which has only one label per class. The three
+class sums agree, so each of those labels carries the same nonzero pair.
+All coefficient pairs in the two differences are proportional over \(\Q\).
+This contradicts the independence following \eqref{e:bits}.
+\end{proof}
+
+\begin{proposition}\label{p:avoid}
+Identity \eqref{e:flat} is impossible for three distinct cube vertices in
+one class.
+\end{proposition}
+\begin{proof}
+Assume the identity and consider three cases.
+
+\casehead{Case 1. \(\CN\ne0\).}
+Put \(t=s+u\). The columns in \eqref{e:flat} have expansions
+\(\CN+uH+O(u^2)\) and \(\CN-uH+O(u^2)\) over \(\K(h,s)\), where
+\(H=\sum_p\NN_p/(s-x_p)\). The coefficient of \(u\) in the wedge is
+\(-2\CN\wedge H\). Taking residues gives
+\(\CN\wedge\NN_p=0\) for all \(p\). Put \(A=\K\CN\).
+If a layer has at least two active sites, they align with one line and
+their count columns sum to \(\CN\). Hence that line is \(A\), contradicting
+the last bound in Lemma~\ref{l:roots}. Apply Lemma~\ref{l:one}.
+
+\casehead{Case 2. \(\CN=0\) and some \(\NN_p\ne0\).}
+In its layer \(i\), the counts sum to zero, so there is another nonzero
+count. The active sites in this layer align with \(A=\K\NN_p\). By
+Lemma~\ref{l:roots} there are exactly two such sites \(p,q\), and
+\(\NN_q=-\NN_p\).
+Fix another layer \(j\). If its counts do not all vanish, at least two
+are nonzero and its active sites align with a single line \(A_j\).
+This line differs from \(A\), since already two active sites align with
+\(A\) and the bound of two holds across \emph{all} layers.
+
+Group by the positions of the letter other than \(i,j\). In the group
+of \(p\), the layer-\(i\) sum belongs to \(A\). The equal layer-\(j\)
+sum either is zero or belongs to \(A_j\). The intersection in the latter
+case is zero. Thus \(q\) belongs to this same group, since otherwise the
+first sum would be \(\NN_p\ne0\). Taking both choices of \(j\) shows
+that \(p,q\) agree on the positions of both letters other than \(i\).
+The remaining positions all carry \(i\), forcing \(p=q\).
+
+\casehead{Case 3. All \(\NN_p=0\).}
+Then \(\CN=0\) and the last bound in Lemma~\ref{l:roots} applies to every
+direction. Lemma~\ref{l:layer} precludes two active sites in any layer.
+Lemma~\ref{l:one} again gives a contradiction.
+\end{proof}
+
+\section{Exact unit pairs and rational specialization}
+\begin{lemma}\label{l:reverse}
+For a difference \(w=b-a\in\cH\) of cube vertices, the identity
+\[
+ F_w(s,t)F_w(t,s)=1
+\]
+holds if and only if \(w=\pm m_L\) for some \(L\in\cL\).
+\end{lemma}
+\begin{proof}
+The reverse implication follows from \eqref{e:prod}. For the forward
+implication set \(t=s\) to obtain \(C^2=1\). Every layer therefore has
+a site at which \(N_p\ne0\). Call a site active for this single difference
+if \(X_p\ne0\). At each active site \(R_p\) is a nonzero polynomial by
+coefficient recovery. Multiply the identity by \(s-x_p\) and set \(s=x_p\).
+It follows that \(F_w(t,x_p)=0\). The polynomial \(F_w(t,\xi)\) has degree
+at most three in \(\xi\), and its value at \(\xi=t\) is \(C\ne0\).
+There are exactly three active sites, one in each layer.
+
+As in Lemma~\ref{l:one}, label sums force identical coefficient arrays at
+these sites. At every coordinate \(e\) where the three words are not
+constant, each used label belongs to \(I_e\). Since each class sum equals
+\(C\ne0\), all three labels occur, each with coefficient \(C\). The
+positive labels recover \(e\), so there is just one varying coordinate.
+If the three fillings there are \(d_i\), the counts in layers \(i,j\)
+give \(\mathbf e_{d_i}-\mathbf e_{d_j}=\mathbf e_i-\mathbf e_j\),
+where \(\mathbf e_i\) are the standard basis vectors. Thus \(d_i=i\) for
+each \(i\), and the fixed word has counts \(a_0,a_1,a_2\).
+The three sites form a line and \(w=Cm_L\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:exact}]
+Use the invertible substitution \(s=x+\mathrm i y,\ t=x-\mathrm i y\)
+from Section~4. There are only finitely many constraints. Within each
+class retain the nonvanishing of the following rational functions.
+\begin{enumerate}
+\item For distinct vertices use their difference from Lemma~\ref{l:prod}.
+\item For distinct triples use the determinant in Proposition~\ref{p:avoid}.
+\item For a pair whose difference is not a signed mask use
+\(F_w(s,t)F_w(t,s)-1\), by Lemma~\ref{l:reverse}.
+\end{enumerate}
+Take the product of the nonzero numerators, all required denominators
+(including those in \eqref{e:prod}), \(Z\) and \(y\). It is a nonzero
+polynomial in \(Z,h,x,y\) over \(\Q(\mathrm i)\). A nonzero polynomial
+over this field cannot vanish everywhere on \(\Q^4\). Induct on the
+number of variables, first keeping a nonzero coefficient in the last
+variable nonzero, then avoiding its finitely many roots. A single rational
+tuple thus works simultaneously. Values lie in \(\Q(\mathrm i)\), and
+\eqref{e:prod} gives unit length on all prescribed pairs.
+
+Finally add the classes one at a time, translating each by a rational
+vector. A coincidence with an old point forbids one translation. A mixed
+collinear triple forbids a line, including when two vertices move together,
+since their difference stays fixed and nonzero. An unwanted cross-class
+unit pair forbids a circle. The finite union of these sets cannot cover
+\(\Q^2\), by the same polynomial argument applied to the product of their
+equations. Translation preserves all internal differences. The count now
+follows from Section~\ref{s:masks}.
+\end{proof}
+\section{From a full cube to every large size}\label{s:count}
+
+\subsection{Density of the balanced family}
+First take \(r=\lceil\sqrt D\rceil\) and let the counts differ by at
+most one. Then \(D\le 3(a_i+1)\le D+4\). Multiplying by \(|\cP_i|\)
+and summing gives \(DS\le9T\le(D+4)S\). Consequently
+\begin{equation}\label{e:density}
+ \frac{T}{M}=\frac{\sqrt D}{36}\left(1+O(D^{-1/2})\right).
+\end{equation}
+More precisely, for \(D\ge4\) one has
+\(\left|36T/(M\sqrt D)-1\right|\le3/\sqrt D\).
+Indeed, with \(x=\sqrt D\ge2\), the middle ratio is between
+\(4x/(4x+3)\) and \(4(x^2+4)/(x(4x-1))\), which lie in the stated interval.
+
+To increase \(D\) by one, increase a smallest count by one. The ratio
+of consecutive line counts is
+\((D+1)/(\lfloor(D-1)/3\rfloor+1)\in[2,4]\). Thus \(2^{D-1}\le T\le4^{D-1}\).
+Since \(S/T=\sum_i1/(a_i+1)\) is nonincreasing and of order \(1/D\),
+we have \(\log M_D=\Theta(D)\), where \(M_D\) denotes the dimension in
+this family. The label count grows by a factor at most two for \(D\ge2\),
+so \(M_{D+1}\le8M_D\) there.
+
+For large \(n\), choose the largest \(D\ge4\) with \(M_D\le\log_2 n\).
+Such a largest index exists by growth, without a monotonicity assumption.
+Then \(M_D>(\log_2 n)/8\) and \(D=\Theta(\log\log n)\).
+Take \(\lfloor n/2^{M_D}\rfloor\) copies of the configuration and use single
+points for the remainder. The translation argument in the proof of
+Theorem~\ref{t:exact} preserves the required properties. The remainder
+is smaller than a block and there is at least one block. Hence at least
+half the points lie in full copies. It follows from \eqref{e:density} that
+\[
+ u_{\Q}(n)\ge\frac{nT}{1024}\gg n\log n\sqrt{\log\log n}.
+\]
+This argument bounds the ratio of consecutive \emph{dimensions}. The ratio
+of consecutive numbers of vertices need not be bounded.
+
+\subsection{Explicit constants}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We give a second parameter choice for which a convenient numerical
+threshold is available. For \(k\ge0\) put
+\[
+ D=3k+1,\qquad a_0=a_1=a_2=k,\qquad r=\lfloor\sqrt D\rfloor+1.
+\]
+Write \(S_k,M_k,r_k\) for the number of sites, the dimension and the radius
+parameter in this family. In particular \(r_k\) exceeds \(\lceil\sqrt
+D\rceil\) by one when \(D\) is a square. By \eqref{e:counts},
+\[
+ S_k=3\frac{(3k+1)!}{(k+1)!\,k!^2},\qquad
+ M_k=S_k(4r_k-1),\qquad T=\frac{S_k(k+1)}3 .
+\]
+Here \(M_0=21\). The ratio \(S_{k+1}/S_k\) is
+\[
+ \frac{(3k+2)(3k+3)(3k+4)}{(k+1)^2(k+2)}\le64 ,
+\]
+by bounding each numerator factor by four times the corresponding
+denominator factor. Moreover \(3k+4\le4(3k+1)<4r_k^2\), so
+\(r_{k+1}\le2r_k\), whence \(M_{k+1}\le192 M_k\).
+
+Given \(n\ge2^{21}\), choose the first index with \(2^{M_{k+1}}>n\).
+This is possible since the radii tend to infinity. Then \(2^{M_k}\le n\).
+Abbreviate \(r=r_k,\ S=S_k,\ M=M_k\).
+With the same copy and padding argument, the resulting \(n\)-point set
+has a number \(E\) of unit pairs satisfying
+\begin{equation}\label{e:copies}
+ E\ \ge\ \frac{nT}{1024}=\frac{nS(k+1)}{3072}.
+\end{equation}
+We have \(\log n\le192M\) since \(\log 2\le1\). Also \(S\le3\cdot
+3^{r^2}\) by counting all words in each layer. Hence
+\[
+ \log\log n
+ \le \log192+\log3+r^2\log3+\log(4r)
+ \le 192+3+3r^2+4r\le225r^2,
+\]
+where \(r\ge2\). Since \(r^2\le4D\le12(k+1)\),
+\(Mr\le4Sr^2\le48S(k+1)\). Combining these estimates yields
+\[
+ \log n\sqrt{\log\log n}
+ \le192\cdot15\,Mr\le138\,240\,S(k+1).
+\]
+Now use \eqref{e:copies} and \(3072\cdot138\,240=424\,673\,280\).
+The same set viewed in the real plane preserves all distances and
+determinants, giving the other inequality.
+\end{proof}
+
+\section{Formal verification and alternative exclusion}\label{s:formal}
+The accompanying Lean 4 project contains two proofs of the explicit
+rational statement. They share several lemmas, including the same-layer
+calculation and the binary argument. The distinction between their
+hypotheses matters for assembling a complete proof.
+
+\subsection{A second exclusion argument}
+The original formalization groups vertices by linear balance conditions
+on their differences. These require equal class sums, equal layer totals,
+equal layer sums at each label, and the last equality restricted to a fixed
+letter at any single coordinate not carrying that label. They define
+an equivalence relation. Every mask satisfies them. Membership in
+\(\cH\) implies them, and the converse is unnecessary.
+
+Extend \eqref{e:F} linearly to all arrays by using the first class for
+\(N_p\) and the first layer for \(C\). These choices agree with the
+original quantities on balanced differences. Under \eqref{e:flat}, if
+a layer has two active sites, Lemmas~\ref{l:layer} and \ref{l:binary}
+force its common direction to be an axis or the diagonal. Comparing
+coefficients, some pair of the three vertices agrees on the entire
+layer. Say the difference of this pair \emph{misses} the layer.
+
+A layer cannot have three active sites. Otherwise choose the missing
+pair as one of the two differences by changing the base vertex and
+permuting vertices. This preserves the vanishing determinant, since
+the change of columns is invertible over \(\Q\). The missing difference
+has zero total by layer balance. At each of the three active sites the
+other difference has a genuine pole, and the missing one has none.
+The residue argument of Lemma~\ref{l:roots} now forces the polynomial
+of the missing difference to vanish at three distinct sites and at the
+diagonal. This contradicts its degree bound and injectivity.
+
+Conversely, if a nonzero balanced difference misses a layer, it must
+change at least three sites in some layer. To see this, choose a changed
+site \(p\) and a nonzero label there. Its layer sum is zero, so another
+site \(q\) in the same layer must change. If these are the only changes
+there, every label used at \(p\) must belong to \(I_e\) for every coordinate
+\(e\) distinguishing \(p,q\). Otherwise the sum restricted to the letter
+\(p(e)\) would have exactly one nonzero contribution and could not equal
+the sum in the missed layer. Equal class sums now force the support at
+\(p\) to be all of \(I_e\). Distinct words with the same letter counts
+differ at two or more coordinates. Two different coordinates would
+therefore have the same label triple, which is impossible.
+
+Thus no pair can miss any layer, and no layer can have two active sites.
+The single-site contradiction of Lemma~\ref{l:one} still applies, since
+its comparison at a distinguishing coordinate uses just one restricted
+label sum at a time. This route avoids the split in Section~\ref{s:cases}.
+
+\subsection{What the checker verifies}
+We abbreviate names by dropping the common prefix \id{UnitDistance}.\par
+\noindent The original proof uses \id{Model.exclude} to prove
+\id{unitDistanceLowerBound_unfolded}.
+The lemma \id{Cases.paper_exclusion} proves the three-case exclusion
+under actual coset membership. The additional \id{Paper.avoids_coset}
+uses this latter theorem for specialization. Then \id{Paper.realize}
+translates exactly the cosets and removes unwanted cross-class unit
+distances. It yields both \id{Paper.exact_graph} for Theorem~\ref{t:exact}
+and \id{Paper.unfolded} for the rational part of Theorem~\ref{t:main}.
+The explicit divergence formulation is \id{Paper.ratio_diverges}.
+Both all-size proofs use the parameters of Section~8.2.
+The balanced block estimates appear separately in \id{Paper.complete_blocks}.
+The consecutive-dimension estimate \id{Full.dimension_step} is not
+needed by either all-size proof.
+
+The formalization works with \(z=1/h\) and coefficients in
+\(\Q(Z)[[z]]\). In function-field notation its cleared numerator
+corresponds to
+\[
+ 6z^2\prod_{p\in\cP}(s-x_p)\,F_w(s,t).
+\]
+Only expressions generated by the specified rational operations are
+transferred to complex specializations. The construction does not evaluate
+arbitrary formal power series as complex functions.
+
+\medskip
+The verification uses Lean 4.24.0 and the corresponding mathlib release.
+The supplied replay script rechecks the logical declarations of the
+project over those dependencies. It compares the two public statement
+types and checks that the new routes use all three cases without depending
+on the old exclusion theorem. The only axioms reported are propositional
+extensionality, classical choice and quotient soundness. The formal check
+concerns the stated mathematical propositions. It does not assess scholarly
+priority or certify the wording of the manuscript.
+
+\section*{Statements and declarations}
+\paragraph{Data and code availability.}
+No empirical dataset is needed for the proof. The accompanying source
+archive contains the Lean files, dependency
+manifest, verification script and replay logs. The mathematical proof
+above is self-contained.
+\paragraph{Use of generative AI.}
+OpenAI's ChatGPT was used in developing the mathematical construction
+and proofs, searching the literature, writing and revising the exposition,
+and producing and checking the Lean formalization. The Lean checker was
+run separately on the resulting source files.
+
+\begin{thebibliography}{9}
+\bibitem{Alon}
+N. Alon, T. F. Bloom, W. T. Gowers, D. Litt, W. Sawin, A. Shankar,
+J. Tsimerman, V. Wang and M. M. Wood.
+Remarks on the disproof of the unit distance conjecture.
+\href{https://arxiv.org/abs/2605.20695}{arXiv:2605.20695} (2026).
+
+\bibitem{BMP}
+P. Brass, W. O. J. Moser and J. Pach.
+\emph{Research Problems in Discrete Geometry}.
+Springer, New York (2005), Sect.~5.5, p.~214.
+\href{https://doi.org/10.1007/0-387-29929-7}{doi:10.1007/0-387-29929-7}.
+
+\bibitem{CDL}
+F. C. Clemen, A. Dumitrescu and D. Liu.
+On multiplicities of interpoint distances.
+\href{https://arxiv.org/abs/2505.04283}{arXiv:2505.04283} (2025).
+\href{https://doi.org/10.1007/s10474-025-01562-y}{doi:10.1007/s10474-025-01562-y}.
+
+\bibitem{Epp}
+D. Eppstein.
+\href{https://11011110.github.io/blog/2026/08/02/noncoplanar-unit-distances.html}{Non-coplanar unit distances}.
+\emph{11011110}, 2 August 2026.
+
+\bibitem{EP}
+P. Erd\H{o}s and G. Purdy.
+\href{https://www.renyi.hu/~p_erdos/1976-43.pdf}{Some extremal problems in geometry IV}.
+In \emph{Proceedings of the Seventh Southeastern Conference on
+Combinatorics, Graph Theory, and Computing}, pp.~307--322 (1976).
+
+\bibitem{HP}
+M. Herman and J. Pakianathan.
+A note on the unit distance problem for planar configurations with
+\(\Q\)-independent direction set.
+\href{https://arxiv.org/abs/1406.6029}{arXiv:1406.6029} (2014).
+
+\bibitem{Rodis}
+P. Rodis. Algorithmic exploration of the unit distance problem in the rational plane.
+\href{https://arxiv.org/abs/2606.29415}{arXiv:2606.29415} (2026).
+
+\bibitem{Sawin}
+W. Sawin. An explicit lower bound for the unit distance problem.
+\href{https://arxiv.org/abs/2605.20579}{arXiv:2605.20579} (2026).
+
+\bibitem{SSZ}
+R. Schwartz, J. Solymosi and F. de Zeeuw.
+Rational distances with rational angles.
+\emph{Mathematika} \textbf{58}, 409--418 (2012).
+\href{https://doi.org/10.1112/S0025579311001847}{doi:10.1112/S0025579311001847}.
+\end{thebibliography}
+\end{document}

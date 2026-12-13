@@ -1,0 +1,313 @@
+modules 61 Counter({'thm': 1102, 'decl': 547, 'exec': 6})
+
+ROOT unitDistanceLowerBound_unfolded project closure incl. root 931
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude
+absent Cases.paper_exclusion
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy > Model.Scheme.absent_bound
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Balanced.spread
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Balanced.singleton
+absent Cases.Hyp.case_one
+absent Cases.Hyp.case_two
+absent Cases.Hyp.case_three
+absent SpanModel.no_common_direction
+absent SpanModel.letter_sums
+absent SpanModel.label_sums
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.separates > Model.Scheme.edge_separates > Model.Grid.inj > Model.pos_ne > distinctGridPoles > gridData > shiftsNodup > v_injective
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+absent SpanModel.Adj_coset
+absent SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+absent Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+absent Full.ratio_error
+absent Full.dimension_log
+unitDistanceLowerBound_unfolded > numbered_edges > Plane.edges_eq_once
+absent maximum_attained
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.log_factor
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.Spec.Link.zero_iff > Model.Spec.avoid
+absent Model.Spec.clear_cross
+absent Full.line_count
+absent Cleared.diagonal_counts
+absent Cases.aligned_counts
+unitDistanceLowerBound_unfolded > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity > Cleared.two_poles
+unitDistanceLowerBound_unfolded
+
+ROOT unitDistanceLowerBound project closure incl. root 925
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude
+absent Cases.paper_exclusion
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy > Model.Scheme.absent_bound
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Balanced.spread
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Balanced.singleton
+absent Cases.Hyp.case_one
+absent Cases.Hyp.case_two
+absent Cases.Hyp.case_three
+absent SpanModel.no_common_direction
+absent SpanModel.letter_sums
+absent SpanModel.label_sums
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.separates > Model.Scheme.edge_separates > Model.Grid.inj > Model.pos_ne > distinctGridPoles > gridData > shiftsNodup > v_injective
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+absent SpanModel.Adj_coset
+absent SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+absent Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+absent Full.ratio_error
+absent Full.dimension_log
+absent Plane.edges_eq_once
+absent maximum_attained
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.log_factor
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.Spec.Link.zero_iff > Model.Spec.avoid
+absent Model.Spec.clear_cross
+absent Full.line_count
+absent Cleared.diagonal_counts
+absent Cases.aligned_counts
+unitDistanceLowerBound > explicit_lower_bound > finite_lower_bound > Construction.all_sizes > Construction.block_bound > Construction.composition_bound > Enumeration.cube_bound > Plane.rational_cube > Model.Spec.global_realization > Model.Spec.local_realization > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity > Cleared.two_poles
+absent unitDistanceLowerBound_unfolded
+
+ROOT Cases.paper_exclusion project closure incl. root 637
+absent Model.exclude
+Cases.paper_exclusion
+absent Model.no_heavy
+absent Model.Scheme.missing_pair
+absent Model.Scheme.absent_bound
+absent Model.Balanced.spread
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.one_site_impossible > Model.Balanced.singleton
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_two
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_three
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.letter_sums
+Cases.paper_exclusion > Cases.paper_not_flat > SpanModel.same_of_coset > SpanModel.label_sums
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity > sameLayerGrid > gridData > shiftsNodup > v_injective
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+absent SpanModel.Adj_coset
+Cases.paper_exclusion > Cases.paper_not_flat > SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+absent Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+absent Full.ratio_error
+absent Full.dimension_log
+absent Plane.edges_eq_once
+absent maximum_attained
+absent Construction.log_factor
+absent Construction.all_sizes
+absent Model.Spec.avoid
+absent Model.Spec.clear_cross
+absent Full.line_count
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.total_direction > Cleared.diagonal_counts
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.Hyp.one_bound > Cases.aligned_counts
+Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity > Cleared.two_poles
+absent unitDistanceLowerBound_unfolded
+
+ROOT Full.exact_unit_graph project closure incl. root 881
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude
+absent Cases.paper_exclusion
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy > Model.Scheme.absent_bound
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Balanced.spread
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.UnitIdentity.adj > Model.Spec.recover_line > Model.Balanced.singleton
+absent Cases.Hyp.case_one
+absent Cases.Hyp.case_two
+absent Cases.Hyp.case_three
+absent SpanModel.no_common_direction
+absent SpanModel.letter_sums
+absent SpanModel.label_sums
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.separates > Model.Scheme.edge_separates > Model.Grid.inj > Model.pos_ne > distinctGridPoles > gridData > shiftsNodup > v_injective
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+absent SpanModel.Adj_coset
+absent SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+absent Full.ratio_error
+absent Full.dimension_log
+absent Plane.edges_eq_once
+absent maximum_attained
+absent Construction.log_factor
+absent Construction.all_sizes
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.Spec.Link.zero_iff > Model.Spec.avoid
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.clear_cross
+Full.exact_unit_graph > Full.line_count
+absent Cleared.diagonal_counts
+absent Cases.aligned_counts
+Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity > Cleared.two_poles
+absent unitDistanceLowerBound_unfolded
+
+ROOT Full.full_sizes project closure incl. root 949
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude
+absent Cases.paper_exclusion
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.no_heavy > Model.Scheme.absent_bound
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Balanced.spread
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.UnitIdentity.adj > Model.Spec.recover_line > Model.Balanced.singleton
+absent Cases.Hyp.case_one
+absent Cases.Hyp.case_two
+absent Cases.Hyp.case_three
+absent SpanModel.no_common_direction
+absent SpanModel.letter_sums
+absent SpanModel.label_sums
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.separates > Model.Scheme.edge_separates > Model.Grid.inj > Model.pos_ne > distinctGridPoles > gridData > shiftsNodup > v_injective
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+absent SpanModel.Adj_coset
+absent SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+Full.full_sizes > Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+Full.full_sizes > Full.ratio_error
+Full.full_sizes > Full.dimension_log
+absent Plane.edges_eq_once
+absent maximum_attained
+absent Construction.log_factor
+absent Construction.all_sizes
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.Spec.Link.zero_iff > Model.Spec.avoid
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.clear_cross
+Full.full_sizes > Full.exact_unit_graph > Full.line_count
+absent Cleared.diagonal_counts
+absent Cases.aligned_counts
+Full.full_sizes > Full.exact_unit_graph > Enumeration.exact_realization > Plane.exact_cube > Model.Spec.global_exact > Model.Spec.local_exact > Model.Spec.Draw.avoids > Model.mask_class_exclusion > Model.exclude > Model.Scheme.missing_pair > Model.sameLayerOfIdentity > Cleared.two_poles
+absent unitDistanceLowerBound_unfolded
+
+ROOT Paper.unfolded project closure incl. root 1034
+absent Model.exclude
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion
+absent Model.no_heavy
+absent Model.Scheme.missing_pair
+absent Model.Scheme.absent_bound
+absent Model.Balanced.spread
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.one_site_impossible > Model.Balanced.singleton
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_two
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_three
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.letter_sums
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > SpanModel.same_of_coset > SpanModel.label_sums
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Model.Spec.Draw.separates > Model.Scheme.edge_separates > Model.Grid.inj > Model.pos_ne > distinctGridPoles > gridData > shiftsNodup > v_injective
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > SpanModel.Adj_coset
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+absent Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+absent Full.ratio_error
+absent Full.dimension_log
+Paper.unfolded > numbered_edges > Plane.edges_eq_once
+absent maximum_attained
+Paper.unfolded > Paper.finite > Construction.log_factor
+absent Construction.all_sizes
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Model.Spec.Draw.length > Model.Spec.Link.zero_iff > Model.Spec.avoid
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Model.Spec.clear_cross
+absent Full.line_count
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.total_direction > Cleared.diagonal_counts
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.Hyp.one_bound > Cases.aligned_counts
+Paper.unfolded > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity > Cleared.two_poles
+absent unitDistanceLowerBound_unfolded
+
+ROOT Paper.complete_blocks project closure incl. root 1044
+absent Model.exclude
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion
+absent Model.no_heavy
+absent Model.Scheme.missing_pair
+absent Model.Scheme.absent_bound
+absent Model.Balanced.spread
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Model.Spec.UnitIdentity.adj > Model.Spec.recover_line > Model.Balanced.singleton
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_two
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_three
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.letter_sums
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > SpanModel.same_of_coset > SpanModel.label_sums
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Model.Spec.UnitIdentity.adj > Model.Spec.UnitIdentity.one_per_layer > Model.Grid.inj > Model.pos_ne > distinctGridPoles > gridData > shiftsNodup > v_injective
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > SpanModel.Adj_coset
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+absent Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+Paper.complete_blocks > Full.ratio_error
+Paper.complete_blocks > Full.dimension_log
+absent Plane.edges_eq_once
+absent maximum_attained
+absent Construction.log_factor
+absent Construction.all_sizes
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Model.Spec.Draw.length > Model.Spec.Link.zero_iff > Model.Spec.avoid
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Model.Spec.clear_cross
+Paper.complete_blocks > Paper.exact_graph > Full.line_count
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.total_direction > Cleared.diagonal_counts
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.Hyp.one_bound > Cases.aligned_counts
+Paper.complete_blocks > Paper.exact_graph > Paper.count_precise > Paper.precise > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity > Cleared.two_poles
+absent unitDistanceLowerBound_unfolded
+
+ROOT Paper.ratio_diverges project closure incl. root 1028
+absent Model.exclude
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion
+absent Model.no_heavy
+absent Model.Scheme.missing_pair
+absent Model.Scheme.absent_bound
+absent Model.Balanced.spread
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.one_site_impossible > Model.Balanced.singleton
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_two
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_three
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.letter_sums
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > SpanModel.same_of_coset > SpanModel.label_sums
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Model.Spec.Draw.separates > Model.Scheme.edge_separates > Model.Grid.inj > Model.pos_ne > distinctGridPoles > gridData > shiftsNodup > v_injective
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.of_coset > SpanModel.no_common_direction > Model.Labels.binary
+absent SpanModel.mask_product
+absent SpanModel.rep_injective
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > SpanModel.Adj_coset
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > SpanModel.same_of_coset
+absent SpanModel.coset_exclusion
+absent Full.exact_unit_graph
+absent Full.dimension_step
+absent Full.ratio_asymptotic
+absent Full.ratio_error
+absent Full.dimension_log
+absent Plane.edges_eq_once
+absent maximum_attained
+Paper.ratio_diverges > Paper.finite > Construction.log_factor
+absent Construction.all_sizes
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Model.Spec.Draw.length > Model.Spec.Link.zero_iff > Model.Spec.avoid
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Model.Spec.clear_cross
+absent Full.line_count
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.total_direction > Cleared.diagonal_counts
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Cases.Hyp.one_bound > Cases.aligned_counts
+Paper.ratio_diverges > Paper.finite > Paper.interpolate > Paper.sized_block > Paper.composition > Paper.count_prescribed > Paper.prescribed > Paper.realize > Paper.avoids_coset > Cases.paper_exclusion > Cases.paper_not_flat > Cases.Hyp.single > Cases.Hyp.case_one > Model.sameLayerOfIdentity > Cleared.two_poles
+absent unitDistanceLowerBound_unfolded

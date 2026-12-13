@@ -1,0 +1,1209 @@
+UnitDistance.sameLayerWords {K R : Type} [Lean.Grind.Field K] [Lean.Grind.CommRing R] [Lean.Grind.NoNatZeroDivisors R]
+  [Lean.Grind.IsCharP R 0] (dom : UnitDistance.Integral R) (ev : UnitDistance.Eval R)
+  (f : UnitDistance.Constants K R ev) (z : R) (ez : ev.at0 z = 0) (xs : List (UnitDistance.Entry K R))
+  (hc : UnitDistance.sameCounts xs) (units : ∀ x ∈ xs, (1 + z * f.lift x.shift) * x.inv = 1)
+  (diff : z * UnitDistance.rho (List.map (UnitDistance.summand f) xs) ≠ 0) (i : UnitDistance.Layer)
+  (p q u v w t : UnitDistance.Vec K) (nq : UnitDistance.active q) (nw : UnitDistance.active w)
+  (compat :
+    have r := UnitDistance.rho (List.map (UnitDistance.summand f) xs);
+    UnitDistance.wedge
+        (UnitDistance.column (UnitDistance.coeffA R i) (UnitDistance.coeffB R i) r (z * r) (f.vec p) (f.vec q)
+          (f.vec u))
+        (UnitDistance.column (UnitDistance.coeffA R i) (UnitDistance.coeffB R i) (-r) (-(z * r)) (f.vec v) (f.vec w)
+          (f.vec t)) =
+      0) :
+  UnitDistance.active q ∧
+    UnitDistance.onLine q p ∧
+      UnitDistance.onLine q q ∧
+        UnitDistance.onLine q u ∧ UnitDistance.onLine q v ∧ UnitDistance.onLine q w ∧ UnitDistance.onLine q t
+def UnitDistance.sameCounts : {K R : Type} → List (UnitDistance.Entry K R) → Prop :=
+fun {K R} xs =>
+  ∀ (j : UnitDistance.Letter),
+    UnitDistance.count UnitDistance.Entry.left j xs = UnitDistance.count UnitDistance.Entry.right j xs
+def UnitDistance.summand : {K R : Type} →
+  [inst : Lean.Grind.Field K] →
+    [inst_1 : Lean.Grind.CommRing R] →
+      {e : UnitDistance.Eval R} → UnitDistance.Constants K R e → UnitDistance.Entry K R → UnitDistance.Term R :=
+fun {K R} [Lean.Grind.Field K] [Lean.Grind.CommRing R] {e} f x =>
+  { c := f.lift (UnitDistance.weight K x.right - UnitDistance.weight K x.left), v := f.lift x.shift, inv := x.inv }
+def UnitDistance.Term.valid : {R : Type} →
+  [inst : Lean.Grind.CommRing R] → UnitDistance.Eval R → R → UnitDistance.Term R → Prop :=
+fun {R} [Lean.Grind.CommRing R] e z t => e.at0 t.c = t.c ∧ (1 + z * t.v) * t.inv = 1
+def UnitDistance.column : {R : Type} →
+  [Lean.Grind.CommRing R] →
+    R → R → R → R → UnitDistance.Vec R → UnitDistance.Vec R → UnitDistance.Vec R → UnitDistance.Vec R :=
+fun {R} [Lean.Grind.CommRing R] a b r d p q u =>
+  ((b + a * r + r * r) * p.1 + d * (a + 2 * r) * q.1 + d * d * u.1,
+    (b + a * r + r * r) * p.2 + d * (a + 2 * r) * q.2 + d * d * u.2)
+def UnitDistance.onLine : {K : Type} → [Lean.Grind.Field K] → UnitDistance.Vec K → UnitDistance.Vec K → Prop :=
+fun {K} [Lean.Grind.Field K] p v => ∃ c, v.1 = c * p.1 ∧ v.2 = c * p.2
+'UnitDistance.detZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.diagonal2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.sameLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.evalRho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.sameLayerOfPoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.sameLayerLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.balanceOfCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.sameLayerWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.distinctPoles {R K : Type} [Lean.Grind.CommRing R] [Lean.Grind.Field K] {e : UnitDistance.Eval R}
+  [Lean.Grind.IsCharP R 0] [Lean.Grind.NoNatZeroDivisors R] (dom : UnitDistance.Integral R)
+  (f : UnitDistance.Constants K R e) (z : R) (ez : e.at0 z = 0) (nz : z ≠ 0) (xs : List (UnitDistance.Entry K R))
+  (distinct : (List.map UnitDistance.Entry.shift xs).Nodup)
+  (words : List.map UnitDistance.Entry.left xs ≠ List.map UnitDistance.Entry.right xs)
+  (units : ∀ x ∈ xs, (1 + z * f.lift x.shift) * x.inv = 1) :
+  UnitDistance.pole f z UnitDistance.Entry.left xs ≠ UnitDistance.pole f z UnitDistance.Entry.right xs
+UnitDistance.sameLayerDistinct {R K : Type} [Lean.Grind.CommRing R] [Lean.Grind.Field K] [Lean.Grind.IsCharP R 0]
+  [Lean.Grind.NoNatZeroDivisors R] (dom : UnitDistance.Integral R) (ev : UnitDistance.Eval R)
+  (f : UnitDistance.Constants K R ev) (z : R) (ez : ev.at0 z = 0) (nz : z ≠ 0) (xs : List (UnitDistance.Entry K R))
+  (hc : UnitDistance.sameCounts xs) (distinct : (List.map UnitDistance.Entry.shift xs).Nodup)
+  (words : List.map UnitDistance.Entry.left xs ≠ List.map UnitDistance.Entry.right xs)
+  (units : ∀ x ∈ xs, (1 + z * f.lift x.shift) * x.inv = 1) (i : UnitDistance.Layer) (p q u v w t : UnitDistance.Vec K)
+  (nq : UnitDistance.active q) (nw : UnitDistance.active w)
+  (compat :
+    have r := UnitDistance.rho (List.map (UnitDistance.summand f) xs);
+    have d := UnitDistance.pole f z UnitDistance.Entry.right xs - UnitDistance.pole f z UnitDistance.Entry.left xs;
+    UnitDistance.wedge
+        (UnitDistance.column (UnitDistance.coeffA R i) (UnitDistance.coeffB R i) r d (f.vec p) (f.vec q) (f.vec u))
+        (UnitDistance.column (UnitDistance.coeffA R i) (UnitDistance.coeffB R i) (-r) (-d) (f.vec v) (f.vec w)
+          (f.vec t)) =
+      0) :
+  UnitDistance.active q ∧
+    UnitDistance.onLine q p ∧
+      UnitDistance.onLine q q ∧
+        UnitDistance.onLine q u ∧ UnitDistance.onLine q v ∧ UnitDistance.onLine q w ∧ UnitDistance.onLine q t
+def UnitDistance.pole : {R K : Type} →
+  [inst : Lean.Grind.CommRing R] →
+    [inst_1 : Lean.Grind.Field K] →
+      {e : UnitDistance.Eval R} →
+        UnitDistance.Constants K R e →
+          R → (UnitDistance.Entry K R → UnitDistance.Letter) → List (UnitDistance.Entry K R) → R :=
+fun {R K} [Lean.Grind.CommRing R] [Lean.Grind.Field K] {e} f z side x =>
+  List.brecOn x fun x f_1 =>
+    (match (motive := (x : List (UnitDistance.Entry K R)) → List.below x → R) x with
+      | [] => fun x => 0
+      | x :: xs => fun x_1 => z * f.lift (UnitDistance.weight K (side x)) * x.inv + x_1.1)
+      f_1
+'UnitDistance.eliminationStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.reciprocalIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.lettersSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.wordDifferenceNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.distinctPoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.sameLayerDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure UnitDistance.Coord (r : ℕ) : Type
+number of parameters: 1
+fields:
+  UnitDistance.Coord.i : ℕ
+  UnitDistance.Coord.j : ℕ
+  UnitDistance.Coord.lo : 1 ≤ self.i
+  UnitDistance.Coord.mid : self.i ≤ r
+  UnitDistance.Coord.high : r < self.j
+  UnitDistance.Coord.hi : self.j ≤ 2 * r
+constructor:
+  UnitDistance.Coord.mk {r : ℕ} (i j : ℕ) (lo : 1 ≤ i) (mid : i ≤ r) (high : r < j) (hi : j ≤ 2 * r) :
+    UnitDistance.Coord r
+def UnitDistance.monoCoeff : ℤ → ℤ → ℤ :=
+fun k n => if n = k then 1 else 0
+def UnitDistance.formalV : {r : ℕ} → UnitDistance.Coord r → ℤ → ℤ :=
+fun {r} x n =>
+  UnitDistance.monoCoeff (↑x.i) n + UnitDistance.monoCoeff (↑x.j) n + UnitDistance.monoCoeff (-(↑x.i + ↑x.j)) n
+UnitDistance.formalV_ne {r : ℕ} {x y : UnitDistance.Coord r} (h : x ≠ y) :
+  UnitDistance.formalV x ≠ UnitDistance.formalV y
+def UnitDistance.IsIndeterminate : {K : Type} → [Lean.Grind.Field K] → K → Prop :=
+fun {K} [Lean.Grind.Field K] Z => ∀ (n : ℕ) (a : ℕ → ℤ), UnitDistance.evalIntPoly Z a n = 0 → ∀ k < n, a k = 0
+def UnitDistance.evalIntPoly : {K : Type} → [Lean.Grind.Field K] → K → (ℕ → ℤ) → ℕ → K :=
+fun {K} [Lean.Grind.Field K] Z a x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → K) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + ↑(a n) * Z ^ n)
+      f
+def UnitDistance.v : {K : Type} → [Lean.Grind.Field K] → {r : ℕ} → K → UnitDistance.Coord r → K :=
+fun {K} [Lean.Grind.Field K] {r} Z x => Z ^ x.i + Z ^ x.j + Z ^ (-(↑x.i + ↑x.j))
+UnitDistance.evalCleared {K : Type} [Lean.Grind.Field K] {r : ℕ} {Z : K} (hZ : UnitDistance.IsIndeterminate Z)
+  (x : UnitDistance.Coord r) :
+  UnitDistance.evalIntPoly Z (UnitDistance.cleared x) (5 * r + 1) = Z ^ (3 * r) * UnitDistance.v Z x
+UnitDistance.v_ne {K : Type} [Lean.Grind.Field K] {r : ℕ} {Z : K} (hZ : UnitDistance.IsIndeterminate Z)
+  {x y : UnitDistance.Coord r} (h : x ≠ y) : UnitDistance.v Z x ≠ UnitDistance.v Z y
+UnitDistance.shiftsNodup {K : Type} [Lean.Grind.Field K] {r : ℕ} {Z : K} (hZ : UnitDistance.IsIndeterminate Z)
+  (xs : List (UnitDistance.Coord r)) (hx : xs.Nodup) : (List.map (UnitDistance.v Z) xs).Nodup
+UnitDistance.distinctGridPoles {K R : Type} [Lean.Grind.Field K] [Lean.Grind.CommRing R] {r : ℕ}
+  {ev : UnitDistance.Eval R} [Lean.Grind.IsCharP R 0] [Lean.Grind.NoNatZeroDivisors R] (dom : UnitDistance.Integral R)
+  (f : UnitDistance.Constants K R ev) {Z : K} (hZ : UnitDistance.IsIndeterminate Z) (z : R) (ez : ev.at0 z = 0)
+  (nz : z ≠ 0) (xs : List (UnitDistance.Coord r)) (hx : xs.Nodup)
+  (left right : UnitDistance.Coord r → UnitDistance.Letter) (different : ∃ x ∈ xs, left x ≠ right x)
+  (inv : UnitDistance.Coord r → R) (units : ∀ x ∈ xs, (1 + z * f.lift (UnitDistance.v Z x)) * inv x = 1) :
+  have es := UnitDistance.gridEntries Z xs left right inv;
+  UnitDistance.pole f z UnitDistance.Entry.left es ≠ UnitDistance.pole f z UnitDistance.Entry.right es
+UnitDistance.sameLayerGrid {K R : Type} [Lean.Grind.Field K] [Lean.Grind.CommRing R] {r : ℕ} {ev : UnitDistance.Eval R}
+  [Lean.Grind.IsCharP R 0] [Lean.Grind.NoNatZeroDivisors R] (dom : UnitDistance.Integral R)
+  (f : UnitDistance.Constants K R ev) {Z : K} (hZ : UnitDistance.IsIndeterminate Z) (z : R) (ez : ev.at0 z = 0)
+  (nz : z ≠ 0) (xs : List (UnitDistance.Coord r)) (hx : xs.Nodup)
+  (left right : UnitDistance.Coord r → UnitDistance.Letter) (different : ∃ x ∈ xs, left x ≠ right x)
+  (inv : UnitDistance.Coord r → R) (units : ∀ x ∈ xs, (1 + z * f.lift (UnitDistance.v Z x)) * inv x = 1)
+  (hc : UnitDistance.sameCounts (UnitDistance.gridEntries Z xs left right inv)) (i : UnitDistance.Layer)
+  (p q u v' w t : UnitDistance.Vec K) (nq : UnitDistance.active q) (nw : UnitDistance.active w)
+  (compat :
+    have es := UnitDistance.gridEntries Z xs left right inv;
+    have r' := UnitDistance.rho (List.map (UnitDistance.summand f) es);
+    have d := UnitDistance.pole f z UnitDistance.Entry.right es - UnitDistance.pole f z UnitDistance.Entry.left es;
+    UnitDistance.wedge
+        (UnitDistance.column (UnitDistance.coeffA R i) (UnitDistance.coeffB R i) r' d (f.vec p) (f.vec q) (f.vec u))
+        (UnitDistance.column (UnitDistance.coeffA R i) (UnitDistance.coeffB R i) (-r') (-d) (f.vec v') (f.vec w)
+          (f.vec t)) =
+      0) :
+  UnitDistance.active q ∧
+    UnitDistance.onLine q p ∧
+      UnitDistance.onLine q q ∧
+        UnitDistance.onLine q u ∧ UnitDistance.onLine q v' ∧ UnitDistance.onLine q w ∧ UnitDistance.onLine q t
+'UnitDistance.formalV_injective' depends on axioms: [propext, Quot.sound]
+'UnitDistance.formalV_ne' depends on axioms: [propext, Quot.sound]
+'UnitDistance.evalCleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.v_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.v_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.shiftsNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.distinctGridPoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.sameLayerGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Model.Z_indeterminate : UnitDistance.IsIndeterminate Z
+UnitDistance.Model.unit_recip {r : ℕ} (e : UnitDistance.Coord r) :
+  (1 + z * scalars.lift (UnitDistance.v Z e)) * recip e = 1
+UnitDistance.Model.pos_ne {r : ℕ} (xs : List (UnitDistance.Coord r)) (hx : xs.Nodup)
+  (p q : UnitDistance.Coord r → UnitDistance.Letter) (h : ∃ e ∈ xs, p e ≠ q e) : pos xs p ≠ pos xs q
+'UnitDistance.Model.charK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.charR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.nzd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.eval_as_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Z_indeterminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.z_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.eval_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.unit_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.left_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.right_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.pos_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Cleared.num : {I F : Type} →
+  [CommRing F] → [Fintype I] → [DecidableEq I] → (I → F) → UnitDistance.Cleared.Rep I F → F → F → F :=
+fun {I F} [CommRing F] [Fintype I] [DecidableEq I] x f s t =>
+  UnitDistance.Cleared.den x s * f.base + (t - s) * ∑ p, UnitDistance.Cleared.omitFactor x p s * (f.row p).val (t - s)
+def UnitDistance.Cleared.Swapped : {I F : Type} →
+  [CommRing F] →
+    [Fintype I] → [DecidableEq I] → (I → F) → UnitDistance.Cleared.Rep I F → UnitDistance.Cleared.Rep I F → Prop :=
+fun {I F} [CommRing F] [Fintype I] [DecidableEq I] x f g =>
+  ∀ (s t : F),
+    UnitDistance.Cleared.num x f s t * UnitDistance.Cleared.num x g t s -
+        UnitDistance.Cleared.num x g s t * UnitDistance.Cleared.num x f t s =
+      0
+def UnitDistance.Model.jet : UnitDistance.Layer → K → K → K → UnitDistance.Cleared.Quad R :=
+fun i n a b =>
+  { a := gamma i * UnitDistance.coeffB R i * z ^ 2 * ι n, b := gamma i * UnitDistance.coeffA R i * z * (ι n + z * ι a),
+    c := gamma i * (ι n + 2 * z * ι a + z ^ 2 * ι b) }
+structure UnitDistance.Model.Grid (r : ℕ) (I : Type) : Type
+number of parameters: 2
+fields:
+  UnitDistance.Model.Grid.coords : List (UnitDistance.Coord r)
+  UnitDistance.Model.Grid.nodup : self.coords.Nodup
+  UnitDistance.Model.Grid.word : I → UnitDistance.Coord r → UnitDistance.Letter
+  UnitDistance.Model.Grid.layer : I → UnitDistance.Layer
+  UnitDistance.Model.Grid.diff : ∀ {p q : I}, p ≠ q → ∃ e ∈ self.coords, self.word p e ≠ self.word q e
+  UnitDistance.Model.Grid.equalCounts : ∀ {p q : I},
+      self.layer p = self.layer q →
+        ∀ (j : UnitDistance.Letter),
+          List.count j (List.map (self.word p) self.coords) = List.count j (List.map (self.word q) self.coords)
+constructor:
+  UnitDistance.Model.Grid.mk {r : ℕ} {I : Type} (coords : List (UnitDistance.Coord r)) (nodup : coords.Nodup)
+    (word : I → UnitDistance.Coord r → UnitDistance.Letter) (layer : I → UnitDistance.Layer)
+    (diff : ∀ {p q : I}, p ≠ q → ∃ e ∈ coords, word p e ≠ word q e)
+    (equalCounts :
+      ∀ {p q : I},
+        layer p = layer q →
+          ∀ (j : UnitDistance.Letter),
+            List.count j (List.map (word p) coords) = List.count j (List.map (word q) coords)) :
+    Grid r I
+structure UnitDistance.Model.Data (I : Type) : Type
+number of parameters: 1
+fields:
+  UnitDistance.Model.Data.total : K
+  UnitDistance.Model.Data.N : I → K
+  UnitDistance.Model.Data.X : I → K
+  UnitDistance.Model.Data.Y : I → K
+constructor:
+  UnitDistance.Model.Data.mk {I : Type} (total : K) (N X Y : I → K) : Data I
+def UnitDistance.Model.Grid.rep : {r : ℕ} → {I : Type} → Grid r I → Data I → UnitDistance.Cleared.Rep I R :=
+fun {r} {I} G f => { base := 6 * z ^ 2 * ι f.total, row := fun p => jet (G.layer p) (f.N p) (f.X p) (f.Y p) }
+def UnitDistance.Model.Aligned : {I : Type} → Data I → Data I → UnitDistance.Vec K → I → Prop :=
+fun {I} f g a p =>
+  UnitDistance.onLine a (nn f g p) ∧ UnitDistance.onLine a (xy f g p) ∧ UnitDistance.onLine a (yy f g p)
+UnitDistance.Cleared.two_poles {I F : Type} [CommRing F] [Fintype I] [DecidableEq I] [IsDomain F] {x : I → F}
+  (hx : Function.Injective x) {f g : UnitDistance.Cleared.Rep I F} (h : UnitDistance.Cleared.Swapped x f g) {p q : I}
+  (hpq : p ≠ q) :
+  have d := x q - x p;
+  (f.row p).val d * (g.row q).val (-d) - (g.row p).val d * (f.row q).val (-d) = 0
+UnitDistance.Model.sameLayerOfIdentity {r : ℕ} {I : Type} [Fintype I] [DecidableEq I] (G : Grid r I) (f g : Data I)
+  (bad : UnitDistance.Cleared.Swapped G.x (G.rep f) (G.rep g)) {p q : I} (hpq : p ≠ q) (he : G.layer p = G.layer q)
+  (hp : UnitDistance.active (xy f g p)) (hq : UnitDistance.active (xy f g q)) :
+  Aligned f g (xy f g p) p ∧ Aligned f g (xy f g p) q
+'UnitDistance.Cleared.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.at_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.omit_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.two_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.gamma_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.gamma_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.jet_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Grid.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Grid.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.remove_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.sameLayerOfIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Cleared.Dead : {F : Type} → [CommRing F] → UnitDistance.Cleared.Quad F → Prop :=
+fun {F} [CommRing F] q => q.a = 0 ∧ q.b = 0 ∧ q.c = 0
+def UnitDistance.Cleared.Root : {F I : Type} →
+  [CommRing F] → [Fintype I] → [DecidableEq I] → (I → F) → UnitDistance.Cleared.Rep I F → I → Prop :=
+fun {F I} [CommRing F] [Fintype I] [DecidableEq I] x f p =>
+  UnitDistance.Cleared.num (UnitDistance.Cleared.liftPos x) (UnitDistance.Cleared.liftRep f) Polynomial.X
+      (Polynomial.C (x p)) =
+    0
+UnitDistance.Cleared.one_root {F I : Type} [CommRing F] [Fintype I] [DecidableEq I] [IsDomain F] [CharZero F]
+  [Infinite F] {x : I → F} (hx : Function.Injective x) {f g : UnitDistance.Cleared.Rep I F}
+  (h : UnitDistance.Cleared.Swapped x f g) {p : I} (hf : ¬UnitDistance.Cleared.Dead (f.row p))
+  (hg : UnitDistance.Cleared.Dead (g.row p)) : UnitDistance.Cleared.Root x g p
+UnitDistance.Cleared.root_bound {F I : Type} [CommRing F] [Fintype I] [DecidableEq I] [IsDomain F] [CharZero F]
+  {x : I → F} (hx : Function.Injective x) {g : UnitDistance.Cleared.Rep I F} (hb : g.base = 0) {p q r : I} (hpq : p ≠ q)
+  (hpr : p ≠ r) (hqr : q ≠ r) (hp : UnitDistance.Cleared.Root x g p) (hq : UnitDistance.Cleared.Root x g q)
+  (hr : UnitDistance.Cleared.Root x g r) (j : I) : UnitDistance.Cleared.Dead (g.row j)
+UnitDistance.Model.grid_root_bound {r : ℕ} {I : Type} [Fintype I] [DecidableEq I] (G : Grid r I) (f g : Data I)
+  (bad : UnitDistance.Cleared.Swapped G.x (G.rep f) (G.rep g)) (total : g.total = 0) (nz : ∃ j, g.X j ≠ 0)
+  (simple : ∀ (j : I), g.X j = 0 → g.N j = 0 ∧ g.Y j = 0) {p q s : I} (hpq : p ≠ q) (hps : p ≠ s) (hqs : q ≠ s)
+  (hp : f.X p ≠ 0 ∧ g.X p = 0) (hq : f.X q ≠ 0 ∧ g.X q = 0) (hs : f.X s ≠ 0 ∧ g.X s = 0) : False
+'UnitDistance.Cleared.divided' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Cleared.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.Dead.zero' depends on axioms: [propext]
+'UnitDistance.Cleared.lift_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.num_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.sum_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.one_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.jet_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.grid_root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure UnitDistance.Model.Labels (L : Type) : Type
+number of parameters: 1
+fields:
+  UnitDistance.Model.Labels.m : ℕ
+  UnitDistance.Model.Labels.e : L → ℕ
+  UnitDistance.Model.Labels.inj : Function.Injective self.e
+  UnitDistance.Model.Labels.bound : ∀ (k : L), self.e k ≤ 3 * self.m
+constructor:
+  UnitDistance.Model.Labels.mk {L : Type} (m : ℕ) (e : L → ℕ) (inj : Function.Injective e)
+    (bound : ∀ (k : L), e k ≤ 3 * m) : Labels L
+def UnitDistance.Model.Labels.PX : {L : Type} → [Fintype L] → Labels L → (L → Bool) → Polynomial ℤ :=
+fun {L} [Fintype L] A a => ∑ k, if a k = true then Polynomial.X ^ A.e k else 0
+def UnitDistance.Model.Labels.PY : {L : Type} → [Fintype L] → Labels L → (L → Bool) → Polynomial ℤ :=
+fun {L} [Fintype L] A a =>
+  ∑ k, if a k = true then (Polynomial.X ^ A.e k) ^ 2 + 2 * Polynomial.X ^ (3 * A.m - A.e k) else 0
+UnitDistance.Model.Labels.binary {L : Type} [Fintype L] (A : Labels L) (a b c : L → Bool)
+  (h : (A.sx b - A.sx a) * (A.sy c - A.sy a) - (A.sx c - A.sx a) * (A.sy b - A.sy a) = 0) : b = a ∨ c = a ∨ b = c
+'UnitDistance.Model.liftZ_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.liftZ_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.modTwo_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.coeff_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.mod_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.sx_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.reduce_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure UnitDistance.Model.Scheme (r : ℕ) (I L : Type) : Type
+number of parameters: 3
+fields:
+  UnitDistance.Model.Scheme.G : Grid r I
+  UnitDistance.Model.Scheme.A : Labels L
+  UnitDistance.Model.Scheme.N : (L → Bool) → K
+  UnitDistance.Model.Scheme.T : Cube I L → K
+constructor:
+  UnitDistance.Model.Scheme.mk {r : ℕ} {I L : Type} (G : Grid r I) (A : Labels L) (N : (L → Bool) → K)
+    (T : Cube I L → K) : Scheme r I L
+def UnitDistance.Model.Scheme.delta : {r : ℕ} →
+  {I L : Type} → [Fintype L] → Scheme r I L → Cube I L → Cube I L → Data I :=
+fun {r} {I L} [Fintype L] S a b =>
+  { total := S.T b - S.T a, N := fun p => S.N (b p) - S.N (a p), X := fun p => S.A.sx (b p) - S.A.sx (a p),
+    Y := fun p => S.A.sy (b p) - S.A.sy (a p) }
+def UnitDistance.Model.Scheme.Flat : {r : ℕ} →
+  {I L : Type} → [Fintype L] → Scheme r I L → [Fintype I] → [DecidableEq I] → Cube I L → Cube I L → Cube I L → Prop :=
+fun {r} {I L} [Fintype L] S [Fintype I] [DecidableEq I] a b c =>
+  UnitDistance.Cleared.Swapped S.G.x (S.G.rep (S.delta a b)) (S.G.rep (S.delta a c))
+UnitDistance.Model.Scheme.edge_separates {r : ℕ} {I L : Type} [Fintype L] (S : Scheme r I L) [Fintype I] [DecidableEq I]
+  {a b : Cube I L} (h : ∀ (s t : R), S.edge a b s t = 0) : b = a
+UnitDistance.Model.Scheme.missing_pair {r : ℕ} {I L : Type} [Fintype L] (S : Scheme r I L) [Fintype I] [DecidableEq I]
+  {a b c : Cube I L} (h : S.Flat a b c) {p q : I} (hpq : p ≠ q) (he : S.G.layer p = S.G.layer q) (hp : Moves a b c p)
+  (hq : Moves a b c q) : Agrees S.G (S.G.layer p) a b ∨ Agrees S.G (S.G.layer p) a c ∨ Agrees S.G (S.G.layer p) b c
+UnitDistance.Model.Scheme.absent_bound {r : ℕ} {I L : Type} [Fintype L] (S : Scheme r I L) [Fintype I] [DecidableEq I]
+  {a b c : Cube I L} (h : S.Flat a b c) (hc : c ≠ a) (ht : S.T c = S.T a) {i : UnitDistance.Layer}
+  (he : Agrees S.G i a c) (three : ThreeIn S.G i (Moves a b c)) : False
+'UnitDistance.Model.Scheme.X_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Scheme.moves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Scheme.edge_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Scheme.flat_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Scheme.flat_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Scheme.edge_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Scheme.missing_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Scheme.absent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure UnitDistance.Model.Balanced {I L : Type} {r : ℕ} [Fintype I] [Fintype L] (S : Scheme r I L) (D : Tags r L)
+  (a b : Cube I L) : Prop
+number of parameters: 9
+fields:
+  UnitDistance.Model.Balanced.classes : ∀ (p : I) (i : UnitDistance.Layer),
+      (∑ k, if D.cls k = i then diffBit a b p k else 0) = S.N (b p) - S.N (a p)
+  UnitDistance.Model.Balanced.layers : ∀ (i : UnitDistance.Layer),
+      (∑ p, if S.G.layer p = i then S.N (b p) - S.N (a p) else 0) = S.T b - S.T a
+  UnitDistance.Model.Balanced.labels : ∀ (k : L) (i j : UnitDistance.Layer),
+      (groupSum S.G a b k i fun x => 1) = groupSum S.G a b k j fun x => 1
+  UnitDistance.Model.Balanced.outside : ∀ (k : L) (i j : UnitDistance.Layer),
+      ∀ e ∈ S.G.coords,
+        k ≠ D.tag e (D.cls k) →
+          ∀ (l : UnitDistance.Letter),
+            let f := fun p => if S.G.word p e = l then 1 else 0;
+            groupSum S.G a b k i f = groupSum S.G a b k j f
+constructor:
+  UnitDistance.Model.Balanced.mk {I L : Type} {r : ℕ} [Fintype I] [Fintype L] {S : Scheme r I L} {D : Tags r L}
+    {a b : Cube I L}
+    (classes :
+      ∀ (p : I) (i : UnitDistance.Layer), (∑ k, if D.cls k = i then diffBit a b p k else 0) = S.N (b p) - S.N (a p))
+    (layers : ∀ (i : UnitDistance.Layer), (∑ p, if S.G.layer p = i then S.N (b p) - S.N (a p) else 0) = S.T b - S.T a)
+    (labels : ∀ (k : L) (i j : UnitDistance.Layer), (groupSum S.G a b k i fun x => 1) = groupSum S.G a b k j fun x => 1)
+    (outside :
+      ∀ (k : L) (i j : UnitDistance.Layer),
+        ∀ e ∈ S.G.coords,
+          k ≠ D.tag e (D.cls k) →
+            ∀ (l : UnitDistance.Letter),
+              let f := fun p => if S.G.word p e = l then 1 else 0;
+              groupSum S.G a b k i f = groupSum S.G a b k j f) :
+    Balanced S D a b
+structure UnitDistance.Model.Tags (r : ℕ) (L : Type) : Type
+number of parameters: 2
+fields:
+  UnitDistance.Model.Tags.cls : L → UnitDistance.Layer
+  UnitDistance.Model.Tags.tag : UnitDistance.Coord r → UnitDistance.Layer → L
+  UnitDistance.Model.Tags.belongs : ∀ (e : UnitDistance.Coord r) (i : UnitDistance.Layer), self.cls (self.tag e i) = i
+  UnitDistance.Model.Tags.unique : Function.Injective self.tag
+constructor:
+  UnitDistance.Model.Tags.mk {r : ℕ} {L : Type} (cls : L → UnitDistance.Layer)
+    (tag : UnitDistance.Coord r → UnitDistance.Layer → L)
+    (belongs : ∀ (e : UnitDistance.Coord r) (i : UnitDistance.Layer), cls (tag e i) = i)
+    (unique : Function.Injective tag) : Tags r L
+def UnitDistance.Model.ThreeIn : {r : ℕ} → {I : Type} → Grid r I → UnitDistance.Layer → (I → Prop) → Prop :=
+fun {r} {I} G i V => ∃ p q s, p ≠ q ∧ p ≠ s ∧ q ≠ s ∧ G.layer p = i ∧ G.layer q = i ∧ G.layer s = i ∧ V p ∧ V q ∧ V s
+UnitDistance.Model.Balanced.spread {I L : Type} {r : ℕ} [Fintype I] [Fintype L] {S : Scheme r I L} {D : Tags r L}
+  {a b : Cube I L} (h : Balanced S D a b) (hne : b ≠ a) {j : UnitDistance.Layer} (hj : Agrees S.G j a b) :
+  ∃ i, ThreeIn S.G i fun p => b p ≠ a p
+UnitDistance.Model.exclude {I L : Type} {r : ℕ} {a b c : Cube I L} [Fintype I] [Fintype L] {S : Scheme r I L}
+  {D : Tags r L} [DecidableEq I] (hab : Balanced S D a b) (hac : Balanced S D a c) (hbc : Balanced S D b c) (ba : b ≠ a)
+  (ca : c ≠ a) (cb : c ≠ b) : ¬S.Flat a b c
+'UnitDistance.Model.bit_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.diff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Grid.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.exact_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.group_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.group_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.ThreeIn.mono' does not depend on any axioms
+'UnitDistance.Model.Moves.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.bit_unique' depends on axioms: [propext]
+'UnitDistance.Model.no_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Model.design : {r : ℕ} →
+  {I L : Type} → [Fintype I] → [Fintype L] → Grid r I → Labels L → Tags r L → Scheme r I L :=
+fun {r} {I L} [Fintype I] [Fintype L] G A D =>
+  { G := G, A := A, N := fun a => mass D a UnitDistance.Layer.first,
+    T := fun a => ∑ p, if G.layer p = UnitDistance.Layer.first then mass D (a p) UnitDistance.Layer.first else 0 }
+structure UnitDistance.Model.Line {r : ℕ} {I : Type} (G : Grid r I) : Type
+number of parameters: 3
+fields:
+  UnitDistance.Model.Line.e : UnitDistance.Coord r
+  UnitDistance.Model.Line.mem : self.e ∈ G.coords
+  UnitDistance.Model.Line.site : UnitDistance.Layer → I
+  UnitDistance.Model.Line.layer : ∀ (i : UnitDistance.Layer), G.layer (self.site i) = i
+  UnitDistance.Model.Line.outside : ∀ (i j : UnitDistance.Layer),
+      ∀ f ∈ G.coords, f ≠ self.e → G.word (self.site i) f = G.word (self.site j) f
+  UnitDistance.Model.Line.fill : G.word (self.site UnitDistance.Layer.first) self.e = UnitDistance.Letter.zero ∧
+      G.word (self.site UnitDistance.Layer.second) self.e = UnitDistance.Letter.one ∧
+        G.word (self.site UnitDistance.Layer.third) self.e = UnitDistance.Letter.two
+constructor:
+  UnitDistance.Model.Line.mk {r : ℕ} {I : Type} {G : Grid r I} (e : UnitDistance.Coord r) (mem : e ∈ G.coords)
+    (site : UnitDistance.Layer → I) (layer : ∀ (i : UnitDistance.Layer), G.layer (site i) = i)
+    (outside : ∀ (i j : UnitDistance.Layer), ∀ f ∈ G.coords, f ≠ e → G.word (site i) f = G.word (site j) f)
+    (fill :
+      G.word (site UnitDistance.Layer.first) e = UnitDistance.Letter.zero ∧
+        G.word (site UnitDistance.Layer.second) e = UnitDistance.Letter.one ∧
+          G.word (site UnitDistance.Layer.third) e = UnitDistance.Letter.two) :
+    Line G
+def UnitDistance.Model.Line.Mask : {r : ℕ} →
+  {I L : Type} → {G : Grid r I} → [DecidableEq I] → [DecidableEq L] → Line G → Tags r L → Cube I L → Cube I L → Prop :=
+fun {r} {I L} {G} [DecidableEq I] [DecidableEq L] l D a b =>
+  ∀ (p : I) (k : L), diffBit a b p k = if p = l.site (G.layer p) ∧ k = D.tag l.e (D.cls k) then 1 else 0
+UnitDistance.Model.Line.Mask.balanced {r : ℕ} {I L : Type} [Fintype I] [Fintype L] {G : Grid r I} {D : Tags r L}
+  {a b : Cube I L} [DecidableEq I] [DecidableEq L] {l : Line G} (m : l.Mask D a b) (A : Labels L) :
+  Balanced (design G A D) D a b
+UnitDistance.Model.mask_class_exclusion {r : ℕ} {I L : Type} [Fintype I] [Fintype L] {D : Tags r L} {a b : Cube I L}
+  [DecidableEq I] {S : Scheme r I L} {c : Cube I L} (hab : Balanced S D a b) (hac : Balanced S D a c) (ba : b ≠ a)
+  (ca : c ≠ a) (cb : c ≠ b) : ∃ s t, S.edge a b s t * S.edge a c t s - S.edge a c s t * S.edge a b t s ≠ 0
+'UnitDistance.Model.Line.Mask.mass_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.layer_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Balanced.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.mask_class_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def UnitDistance.Model.Label : ℕ → Type :=
+fun r => Fin (4 * r - 1)
+def UnitDistance.Model.tags : (r : ℕ) → Tags r (Label r) :=
+fun r =>
+  {
+    cls := fun k =>
+      if ↑k < r then UnitDistance.Layer.first
+      else if ↑k < 2 * r then UnitDistance.Layer.second else UnitDistance.Layer.third,
+    tag := fun e i =>
+      have this := ⋯;
+      have this_1 := ⋯;
+      have this_2 := ⋯;
+      have this_3 := ⋯;
+      match i with
+      | UnitDistance.Layer.first => ⟨e.i - 1, ⋯⟩
+      | UnitDistance.Layer.second => ⟨e.j - 1, ⋯⟩
+      | UnitDistance.Layer.third => ⟨r + e.i + e.j - 2, ⋯⟩,
+    belongs := ⋯, unique := ⋯ }
+def UnitDistance.Model.lab : (r : ℕ) → Labels (Label r) :=
+fun r => { m := 3 * r, e := fun k => if ↑k < 2 * r then 3 * r + ↑k + 1 else 4 * r - 2 - ↑k, inj := ⋯, bound := ⋯ }
+UnitDistance.Model.Line.Mask.data {I : Type} {r : ℕ} {G : Grid r I} {l : Line G} {a b : Cube I (Label r)}
+  [DecidableEq I] [Fintype I] (m : l.Mask (tags r) a b) (p : I) :
+  have f := (layout G).delta a b;
+  (f.N p = if p = l.site (G.layer p) then 1 else 0) ∧
+    (f.X p = if p = l.site (G.layer p) then UnitDistance.v Z l.e else 0) ∧
+      f.Y p = if p = l.site (G.layer p) then UnitDistance.v Z l.e ^ 2 else 0
+UnitDistance.Model.Line.spacings {I : Type} {r : ℕ} {G : Grid r I} (l : Line G) :
+  G.x (l.site UnitDistance.Layer.second) = G.x (l.site UnitDistance.Layer.first) + Line.spacing l.e ∧
+    G.x (l.site UnitDistance.Layer.third) = G.x (l.site UnitDistance.Layer.first) + 3 * Line.spacing l.e
+'UnitDistance.Model.lab' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Model.tags' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Model.tag_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.u_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.w_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.sx_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Labels.sy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.sum_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.prod_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.three_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.sum_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.split3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.spacing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.spacing_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.pos_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.spacings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.total_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Model.Line.threeDen : {I : Type} → {r : ℕ} → {G : Grid r I} → Line G → R → R :=
+fun {I} {r} {G} l s =>
+  (s - G.x (l.site UnitDistance.Layer.first)) * (s - G.x (l.site UnitDistance.Layer.second)) *
+    (s - G.x (l.site UnitDistance.Layer.third))
+UnitDistance.Model.Line.Mask.product {I : Type} {r : ℕ} {G : Grid r I} [Fintype I] [DecidableEq I] {l : Line G}
+  {a b : Cube I (Label r)} (m : l.Mask (tags r) a b) (s t : R) :
+  (layout G).edge a b s t * l.threeDen s = 6 * z ^ 2 * UnitDistance.Cleared.den G.x s * l.threeDen t
+'UnitDistance.Model.Line.jet_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.product_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.expand_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Line.Mask.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Model.Spec.form : R → R → Spec.Poly4 →+* R :=
+fun s t => Polynomial.eval₂RingHom (Polynomial.eval₂RingHom Spec.base s) t
+def UnitDistance.Model.Spec.test : Spec.Param → Spec.Poly4 →+* ℂ :=
+fun u => Spec.four (↑u.A) (↑u.B) (↑u.x + Complex.I * ↑u.y) (↑u.x - Complex.I * ↑u.y)
+def UnitDistance.Model.Spec.generic : Filter Spec.Param :=
+{ sets := {U | ∃ p, p ≠ 0 ∧ ∀ (u : Spec.Param), (Spec.test u) p ≠ 0 → u ∈ U}, univ_sets := Spec.generic._proof_1,
+  sets_of_superset := @Spec.generic._proof_2, inter_sets := @Spec.generic._proof_3 }
+UnitDistance.Model.Spec.form_sep (p : Spec.Poly4) (h : ∀ (s t : R), (Spec.form s t) p = 0) : p = 0
+UnitDistance.Model.Spec.test_sep (p : Spec.Poly4) (h : ∀ (u : Spec.Param), (Spec.test u) p = 0) : p = 0
+'UnitDistance.Model.Spec.base_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.ev_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.split_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.form_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.ev_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.four_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.test_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.generic_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Model.Spec.Link : Spec.FF → Spec.CC → Prop :=
+fun f g =>
+  ∃ p q,
+    (∀ (s t : R), (Spec.form s t) q ≠ 0) ∧
+      (∀ (s t : R), (Spec.form s t) p = f s t * (Spec.form s t) q) ∧
+        ∀ᶠ (u : Spec.Param) in Spec.generic, (Spec.test u) p = g u * (Spec.test u) q
+structure UnitDistance.Model.Spec.Models (f : Spec.FF) (g : Spec.CC) : Prop
+number of parameters: 2
+fields:
+  UnitDistance.Model.Spec.Models.main : Spec.Link f g
+  UnitDistance.Model.Spec.Models.rev : Spec.Link (Spec.Rev f) (Spec.Bar g)
+  UnitDistance.Model.Spec.Models.rat : ∀ (u : Spec.Param), Spec.Gaussian (g u)
+constructor:
+  UnitDistance.Model.Spec.Models.mk {f : Spec.FF} {g : Spec.CC} (main : Spec.Link f g)
+    (rev : Spec.Link (Spec.Rev f) (Spec.Bar g)) (rat : ∀ (u : Spec.Param), Spec.Gaussian (g u)) : Spec.Models f g
+UnitDistance.Model.Spec.Link.zero_iff {f : Spec.FF} {g : Spec.CC} (a : Spec.Link f g) :
+  ∀ᶠ (u : Spec.Param) in Spec.generic, g u = 0 ↔ ∀ (s t : R), f s t = 0
+'UnitDistance.Model.Spec.Link.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Link.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Link.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Link.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Link.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Link.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Link.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Gaussian.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Models.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Models.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Models.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Models.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Model.Spec.Ready : Spec.FF → Prop :=
+fun f => ∃ g, Spec.Models f g
+UnitDistance.Model.Spec.edge_ready {I : Type} {r : ℕ} [Fintype I] (G : Grid r I) [DecidableEq I]
+  (a b : Cube I (Label r)) : Spec.Ready ((layout G).edge a b)
+UnitDistance.Model.Spec.normal_ne {I : Type} {r : ℕ} [Fintype I] (G : Grid r I) : ¬∀ (s t : R), Spec.normal G s t = 0
+'UnitDistance.Model.Spec.Ready.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Ready.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.reg_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.reg_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.const_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Reg.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.bit_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.sx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.sy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Const.mass_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.const_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.reg_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.reg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.regA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.regB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.regG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.reg_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.jet_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.prod_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.normal_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.triple_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.normal_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.triple_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.total_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.edge_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure UnitDistance.Model.Spec.LocalRealization {I : Type} {r : ℕ} [Fintype I] [DecidableEq I] (G : Grid r I)
+  (p : Spec.Vertex r I → ℂ) : Prop
+number of parameters: 6
+fields:
+  UnitDistance.Model.Spec.LocalRealization.rational : ∀ (a : Spec.Vertex r I), Spec.Gaussian (p a)
+  UnitDistance.Model.Spec.LocalRealization.inj : Function.Injective p
+  UnitDistance.Model.Spec.LocalRealization.good : ∀ (a b c : Spec.Vertex r I),
+      Spec.Same G a b → Spec.Same G a c → b ≠ a → c ≠ a → c ≠ b → Spec.det (p b - p a) (p c - p a) ≠ 0
+  UnitDistance.Model.Spec.LocalRealization.unit : ∀ (a b : Spec.Vertex r I), Spec.Adj G a b → Spec.UnitVec (p b - p a)
+constructor:
+  UnitDistance.Model.Spec.LocalRealization.mk {I : Type} {r : ℕ} [Fintype I] [DecidableEq I] {G : Grid r I}
+    {p : Spec.Vertex r I → ℂ} (rational : ∀ (a : Spec.Vertex r I), Spec.Gaussian (p a)) (inj : Function.Injective p)
+    (good :
+      ∀ (a b c : Spec.Vertex r I),
+        Spec.Same G a b → Spec.Same G a c → b ≠ a → c ≠ a → c ≠ b → Spec.det (p b - p a) (p c - p a) ≠ 0)
+    (unit : ∀ (a b : Spec.Vertex r I), Spec.Adj G a b → Spec.UnitVec (p b - p a)) : Spec.LocalRealization G p
+UnitDistance.Model.Spec.local_realization {I : Type} {r : ℕ} [Fintype I] [DecidableEq I] (G : Grid r I) :
+  ∃ p, Spec.LocalRealization G p
+'UnitDistance.Model.Spec.det_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.length_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Adj.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Draw.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Draw.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Draw.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Draw.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.Draw.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.local_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Model.Spec.global_realization {I : Type} {r : ℕ} [Fintype I] [DecidableEq I] (G : Grid r I) :
+  ∃ q,
+    Function.Injective q ∧
+      (∀ (a : Spec.Vertex r I), Spec.Gaussian (q a)) ∧
+        (∀ (a b e : Spec.Vertex r I), b ≠ a → e ≠ a → e ≠ b → Spec.area (q a) (q b) (q e) ≠ 0) ∧
+          ∀ (a b : Spec.Vertex r I), Spec.Adj G a b → Spec.UnitVec (q b - q a)
+'UnitDistance.Model.Spec.poly_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.shift_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.shift_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.shift_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.move_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.move_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.global_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Plane.General : Finset UnitDistance.Plane.Point → Prop :=
+fun s => ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, b ≠ a → c ≠ a → c ≠ b → UnitDistance.Plane.orient a b c ≠ 0
+def UnitDistance.Plane.edges : Finset UnitDistance.Plane.Point → ℕ :=
+fun s => Fintype.card (UnitDistance.Plane.Ordered s) / 2
+UnitDistance.Plane.rational_cube {I : Type} {r : ℕ} [Fintype I] [DecidableEq I] (G : Grid r I) :
+  ∃ q,
+    UnitDistance.Plane.Placement q ∧
+      ∀ (a b : Spec.Vertex r I), Spec.Adj G a b → UnitDistance.Plane.dist2 (q a) (q b) = 1
+UnitDistance.Plane.count_image {A : Type} [Fintype A] {p : A → UnitDistance.Plane.Point}
+  (h : UnitDistance.Plane.Placement p) {B : Type} [Fintype B] (f : B → A × A) (hf : Function.Injective f)
+  (hu : ∀ (b : B), UnitDistance.Plane.dist2 (p (f b).1) (p (f b).2) = 1) :
+  ∃ s, s.card = Fintype.card A ∧ UnitDistance.Plane.General s ∧ Fintype.card B / 2 ≤ UnitDistance.Plane.edges s
+'UnitDistance.Plane.embed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.embed_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.as_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.rational_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.count_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Enumeration.M : ℕ → (I : Type) → [Fintype I] → ℕ :=
+fun r I [Fintype I] => Fintype.card I * (4 * r - 1)
+@[reducible] def UnitDistance.Plane.Ordered : Finset UnitDistance.Plane.Point → Type :=
+fun s => { e // UnitDistance.Plane.dist2 ↑e.1 ↑e.2 = 1 }
+UnitDistance.Enumeration.cube_bound {I J : Type} {r : ℕ} [DecidableEq I] {G : Grid r I} [Fintype I] [Fintype J]
+  (L : J → Line G) (hL : Function.Injective L) :
+  ∃ s,
+    s.card = 2 ^ UnitDistance.Enumeration.M r I ∧
+      UnitDistance.Plane.General s ∧
+        Fintype.card J * 2 ^ (UnitDistance.Enumeration.M r I - 9) ≤ UnitDistance.Plane.edges s
+'UnitDistance.layer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.in_slot' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Enumeration.endpoint_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.changes' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Enumeration.line_eq' does not depend on any axioms
+'UnitDistance.Enumeration.pair_inj' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Enumeration.sample_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.vertex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UnitDistance.Construction.Valid : {r : ℕ} →
+  Finset (UnitDistance.Coord r) → ℕ → UnitDistance.Layer × UnitDistance.Construction.Word r → Prop :=
+fun {r} E k p =>
+  (∀ e ∉ E, p.2 e = UnitDistance.Letter.zero) ∧
+    ∀ (j : UnitDistance.Letter),
+      List.count j (List.map p.2 E.toList) = k + if UnitDistance.Construction.letter p.1 = j then 1 else 0
+@[reducible] def UnitDistance.Construction.Site : {r : ℕ} → Finset (UnitDistance.Coord r) → ℕ → Type :=
+fun {r} E k => { p // UnitDistance.Construction.Valid E k p }
+UnitDistance.Construction.composition_bound {r : ℕ} (E : Finset (UnitDistance.Coord r)) (k : ℕ) :
+  ∃ s,
+    s.card = 2 ^ UnitDistance.Enumeration.M r (UnitDistance.Construction.Site E k) ∧
+      UnitDistance.Plane.General s ∧
+        Fintype.card (UnitDistance.Construction.Site E k) * (k + 1) *
+            2 ^ (UnitDistance.Enumeration.M r (UnitDistance.Construction.Site E k) - 9) ≤
+          3 * UnitDistance.Plane.edges s
+'UnitDistance.letter_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.letter_inj' depends on axioms: [propext]
+'UnitDistance.Construction.index_inj' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Construction.occ_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.inc_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.choice_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.composition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Construction.family_bound (r k : ℕ) (enough : 3 * k + 1 ≤ r * r) :
+  ∃ P s,
+    0 < P ∧
+      P ≤ 3 * 3 ^ (r * r) ∧
+        s.card = 2 ^ (P * (4 * r - 1)) ∧
+          UnitDistance.Plane.General s ∧ P * (k + 1) * 2 ^ (P * (4 * r - 1) - 9) ≤ 3 * UnitDistance.Plane.edges s
+'UnitDistance.Construction.rectangle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.site_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.site_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.cnt_sum' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Construction.card_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.encode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.encode_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.choice_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.choose_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.denom_pos' does not depend on any axioms
+'UnitDistance.Construction.ways_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.ways_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.choice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.site_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.ways_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.ways_upper_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Construction.site_card {r : ℕ} {E : Finset (UnitDistance.Coord r)} {k : ℕ} (size : E.card = 3 * k + 1) :
+  Fintype.card (UnitDistance.Construction.Site E k) = 3 * UnitDistance.Construction.ways k
+UnitDistance.Construction.ways_upper_step (k : ℕ) :
+  UnitDistance.Construction.ways (k + 1) ≤ 64 * UnitDistance.Construction.ways k
+'UnitDistance.Construction.radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.next_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.sites_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.dim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.next_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.pick_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.sites_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Construction.next_dim (k : ℕ) :
+  UnitDistance.Construction.dim (k + 1) ≤ 192 * UnitDistance.Construction.dim k
+UnitDistance.Construction.block_bound (k : ℕ) :
+  ∃ s,
+    s.card = UnitDistance.Construction.block k ∧
+      UnitDistance.Plane.General s ∧
+        UnitDistance.Construction.sites k * (k + 1) * UnitDistance.Construction.block k ≤
+          1536 * UnitDistance.Plane.edges s
+UnitDistance.Construction.locate (n : ℕ) (hn : UnitDistance.Construction.block 0 ≤ n) :
+  ∃ k, UnitDistance.Construction.block k ≤ n ∧ n < UnitDistance.Construction.block (k + 1)
+'UnitDistance.Plane.embed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.unit_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.area_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.disjoint_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.source_inj' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Plane.source_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Plane.assemble {A : Type} [Finite A] (p : A → UnitDistance.Plane.Point) (c : A → ℕ)
+  (hp : ∀ (a b : A), c a = c b → p a = p b → a = b)
+  (good :
+    ∀ (a b e : A), c a = c b → c a = c e → b ≠ a → e ≠ a → e ≠ b → UnitDistance.Plane.orient (p a) (p b) (p e) ≠ 0) :
+  ∃ q,
+    UnitDistance.Plane.Placement q ∧
+      ∀ (a b : A), c a = c b → UnitDistance.Plane.dist2 (p a) (p b) = 1 → UnitDistance.Plane.dist2 (q a) (q b) = 1
+UnitDistance.Plane.copies (s : Finset UnitDistance.Plane.Point) (hs : UnitDistance.Plane.General s) (m t : ℕ) :
+  ∃ u,
+    u.card = m * s.card + t ∧ UnitDistance.Plane.General u ∧ m * UnitDistance.Plane.edges s ≤ UnitDistance.Plane.edges u
+'UnitDistance.Construction.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Construction.all_sizes (n : ℕ) (hn : UnitDistance.Construction.block 0 ≤ n) :
+  ∃ k u,
+    UnitDistance.Construction.block k ≤ n ∧
+      n < UnitDistance.Construction.block (k + 1) ∧
+        u.card = n ∧
+          UnitDistance.Plane.General u ∧
+            n * UnitDistance.Construction.sites k * (k + 1) ≤ 3072 * UnitDistance.Plane.edges u
+'UnitDistance.Construction.block_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.dim_sites' depends on axioms: [propext]
+'UnitDistance.Construction.dim_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.loglog_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.dim_times_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Construction.log_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Construction.log_upper {k n : ℕ} (hn : 1 < n) (h : n < UnitDistance.Construction.block (k + 1)) :
+  Real.log ↑n ≤ 192 * ↑(UnitDistance.Construction.dim k)
+UnitDistance.Construction.loglog_upper {k n : ℕ} (hn : 1 < n) (h : n < UnitDistance.Construction.block (k + 1)) :
+  √(Real.log (Real.log ↑n)) ≤ 15 * ↑(UnitDistance.Construction.radius k)
+UnitDistance.Construction.log_factor {k n : ℕ} (hn : 1 < n) (h : n < UnitDistance.Construction.block (k + 1)) :
+  Real.log ↑n * √(Real.log (Real.log ↑n)) ≤ 138240 * ↑(UnitDistance.Construction.sites k) * (↑k + 1)
+'UnitDistance.Plane.dist_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.flip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.edges_eq_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.maximum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.threshold' depends on axioms: [propext]
+'UnitDistance.finite_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.explicit_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.unitDistanceLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Plane.edges_eq_once (s : Finset UnitDistance.Plane.Point) :
+  UnitDistance.Plane.edges s = Fintype.card { e // UnitDistance.Plane.Forward e }
+UnitDistance.maximum_attained (n : ℕ) :
+  ∃ s, s.card = n ∧ UnitDistance.Plane.General s ∧ UnitDistance.Plane.edges s = UnitDistance.uQ n
+UnitDistance.finite_lower_bound (n : ℕ) (hn : 2097152 ≤ n) :
+  ∃ s,
+    s.card = n ∧
+      UnitDistance.Plane.General s ∧
+        1 / 424673280 * ↑n * Real.log ↑n * √(Real.log (Real.log ↑n)) ≤ ↑(UnitDistance.Plane.edges s)
+UnitDistance.explicit_lower_bound (n : ℕ) (hn : 2097152 ≤ n) :
+  1 / 424673280 * ↑n * Real.log ↑n * √(Real.log (Real.log ↑n)) ≤ ↑(UnitDistance.uQ n)
+UnitDistance.unitDistanceLowerBound :
+  ∃ c, 0 < c ∧ ∃ n₀, ∀ (n : ℕ), n₀ ≤ n → c * ↑n * Real.log ↑n * √(Real.log (Real.log ↑n)) ≤ ↑(UnitDistance.uQ n)
+'UnitDistance.Cleared.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.no_four_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.unit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.UnitIdentity.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.UnitIdentity.total_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.UnitIdentity.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.UnitIdentity.one_per_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Cleared.no_four_roots {F I : Type} [CommRing F] [IsDomain F] [Fintype I] [DecidableEq I] {x : I → F}
+  (hx : Function.Injective x) {f : UnitDistance.Cleared.Rep I F} (hb : f.base ≠ 0) {p q r s : I} (pq : p ≠ q)
+  (pr : p ≠ r) (ps : p ≠ s) (qr : q ≠ r) (qs : q ≠ s) (rs : r ≠ s) (hp : UnitDistance.Cleared.Root x f p)
+  (hq : UnitDistance.Cleared.Root x f q) (hr : UnitDistance.Cleared.Root x f r) (hs : UnitDistance.Cleared.Root x f s) :
+  False
+UnitDistance.Model.Spec.UnitIdentity.one_per_layer {r : ℕ} {I : Type} [Fintype I] [DecidableEq I] {G : Grid r I}
+  {a b : Spec.Vertex r I} (h : Spec.UnitIdentity G a b) (same : Spec.Same G a b) :
+  ∃ p,
+    (∀ (i : UnitDistance.Layer), G.layer (p i) = i) ∧
+      (∀ (i : UnitDistance.Layer), b (p i) ≠ a (p i)) ∧ ∀ (q : I), b q ≠ a q → q = p (G.layer q)
+'UnitDistance.Model.Spec.other_layer' does not depend on any axioms
+'UnitDistance.Model.Spec.Profile.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.recover_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.recovered_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.UnitIdentity.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Model.Spec.UnitIdentity.adj {r : ℕ} {I : Type} {G : Grid r I} [Fintype I] [DecidableEq I]
+  {a b : Spec.Vertex r I} (h : Spec.UnitIdentity G a b) (prof : Spec.Profile G) (same : Spec.Same G a b) :
+  Spec.Adj G a b ∨ Spec.Adj G b a
+'UnitDistance.Model.Spec.keep_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.keep_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.lose_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.clear_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Model.Spec.clear_cross {A J : Type} [Finite A] [Finite J] (p : A → ℂ) (cl : A → J)
+  (hp : Function.Injective p) (rp : ∀ (a : A), Spec.Gaussian (p a))
+  (gp : ∀ (a b c : A), b ≠ a → c ≠ a → c ≠ b → Spec.area (p a) (p b) (p c) ≠ 0) :
+  ∃ q,
+    Function.Injective q ∧
+      (∀ (a : A), Spec.Gaussian (q a)) ∧
+        (∀ (a b c : A), b ≠ a → c ≠ a → c ≠ b → Spec.area (q a) (q b) (q c) ≠ 0) ∧
+          (∀ (a b : A), cl a = cl b → q b - q a = p b - p a) ∧ ∀ (a b : A), Spec.UnitVec (q b - q a) → cl a = cl b
+'UnitDistance.Model.Spec.Draw.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.local_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Model.Spec.global_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Plane.exact_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Plane.exact_cube {I : Type} {r : ℕ} [Fintype I] [DecidableEq I] {G : Grid r I} (prof : Spec.Profile G) :
+  ∃ q,
+    UnitDistance.Plane.Placement q ∧
+      ∀ (a b : Spec.Vertex r I), UnitDistance.Plane.dist2 (q a) (q b) = 1 ↔ Spec.Adj G a b ∨ Spec.Adj G b a
+'UnitDistance.Enumeration.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.line_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.count_exact_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Enumeration.exact_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Enumeration.exact_realization {I : Type} {r : ℕ} [DecidableEq I] {G : Grid r I} [Fintype I]
+  (prof : Spec.Profile G) :
+  ∃ q,
+    UnitDistance.Plane.Placement q ∧
+      (∀ (a b : Spec.Vertex r I), UnitDistance.Plane.dist2 (q a) (q b) = 1 ↔ Spec.Adj G a b ∨ Spec.Adj G b a) ∧
+        (Finset.image q Finset.univ).card = 2 ^ UnitDistance.Enumeration.M r I ∧
+          UnitDistance.Plane.General (Finset.image q Finset.univ) ∧
+            UnitDistance.Plane.edges (Finset.image q Finset.univ) =
+              Fintype.card (Line G) * 2 ^ (UnitDistance.Enumeration.M r I - 9)
+'UnitDistance.Full.total_extra' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Full.fact_extra' depends on axioms: [propext]
+'UnitDistance.Full.fact_pos' does not depend on any axioms
+'UnitDistance.Full.encode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.encode_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.site_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.complete_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Full.word_count {r : ℕ} {E : Finset (UnitDistance.Coord r)} {m : UnitDistance.Full.Counts}
+  (size : E.card = UnitDistance.Full.total m) :
+  Fintype.card (UnitDistance.Full.Words E m) * UnitDistance.Full.fact m = E.card.factorial
+UnitDistance.Full.complete_profile {r : ℕ} (E : Finset (UnitDistance.Coord r)) (m : UnitDistance.Full.Counts) :
+  Spec.Profile (UnitDistance.Full.completeGrid E m)
+'UnitDistance.Full.mark_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.mark_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.mark_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.marked_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.dimension_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.exact_unit_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Full.exact_unit_graph {r : ℕ} (E : Finset (UnitDistance.Coord r)) (m : UnitDistance.Full.Counts)
+  (size : E.card = UnitDistance.Full.total m + 1) :
+  ∃ q,
+    UnitDistance.Plane.Placement q ∧
+      (∀ (a b : Spec.Vertex r (UnitDistance.Full.Sites E m)),
+          UnitDistance.Plane.dist2 (q a) (q b) = 1 ↔
+            Spec.Adj (UnitDistance.Full.completeGrid E m) a b ∨ Spec.Adj (UnitDistance.Full.completeGrid E m) b a) ∧
+        (Finset.image q Finset.univ).card = 2 ^ (UnitDistance.Full.P m * (4 * r - 1)) ∧
+          UnitDistance.Plane.General (Finset.image q Finset.univ) ∧
+            UnitDistance.Plane.edges (Finset.image q Finset.univ) =
+              E.card.factorial / UnitDistance.Full.fact m * 2 ^ (UnitDistance.Full.P m * (4 * r - 1) - 9)
+'UnitDistance.Full.layer_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.line_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.layer_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.line_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.P_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.ratio_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.root_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.labels_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.ratio_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.ratio_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Full.ratio_window {m : UnitDistance.Full.Counts} (h : UnitDistance.Full.BalancedCounts m) :
+  UnitDistance.Full.P m * (UnitDistance.Full.total m + 1) ≤ 9 * UnitDistance.Full.lineNumber m ∧
+    9 * UnitDistance.Full.lineNumber m ≤ UnitDistance.Full.P m * (UnitDistance.Full.total m + 1 + 4)
+UnitDistance.Full.ratio_asymptotic (ε : ℝ) (hε : 0 < ε) :
+  ∃ N,
+    ∀ (D : ℕ),
+      N ≤ D →
+        ∀ (m : UnitDistance.Full.Counts),
+          UnitDistance.Full.BalancedCounts m →
+            D = UnitDistance.Full.total m + 1 →
+              |36 * ↑(UnitDistance.Full.lineNumber m) / (↑(UnitDistance.Full.dimension m) * √↑D) - 1| < ε
+'UnitDistance.Full.has_layer' does not depend on any axioms
+'UnitDistance.Full.has_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.extra_balanced' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Full.balanced_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.least_value' depends on axioms: [propext, Quot.sound]
+'UnitDistance.Full.lineNumber_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.line_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.label_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.dimension_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Full.line_bounds {m : UnitDistance.Full.Counts} (b : UnitDistance.Full.BalancedCounts m) :
+  2 ^ UnitDistance.Full.total m ≤ UnitDistance.Full.lineNumber m ∧
+    UnitDistance.Full.lineNumber m ≤ 4 ^ UnitDistance.Full.total m
+UnitDistance.Full.dimension_step {m : UnitDistance.Full.Counts} {i : UnitDistance.Layer}
+  (b : UnitDistance.Full.BalancedCounts m) (l : UnitDistance.Full.Least m i) (hd : 2 ≤ UnitDistance.Full.total m + 1) :
+  UnitDistance.Full.dimension (UnitDistance.Full.extra m i) ≤ 8 * UnitDistance.Full.dimension m
+'UnitDistance.Full.sq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.dimension_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Full.full_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Full.dimension_log {m : UnitDistance.Full.Counts} (b : UnitDistance.Full.BalancedCounts m) (D : ℕ)
+  (e : D = UnitDistance.Full.total m + 1) (hd : 4 ≤ D) :
+  Real.log 2 / 4 * ↑D ≤ Real.log ↑(UnitDistance.Full.dimension m) ∧ Real.log ↑(UnitDistance.Full.dimension m) ≤ 41 * ↑D
+UnitDistance.Full.full_sizes (D : ℕ) (hd : 4 ≤ D) :
+  ∃ m E,
+    UnitDistance.Full.BalancedCounts m ∧
+      D = UnitDistance.Full.total m + 1 ∧
+        E.card = D ∧
+          (Real.log 2 / 4 * ↑D ≤ Real.log ↑(UnitDistance.Full.dimension m) ∧
+              Real.log ↑(UnitDistance.Full.dimension m) ≤ 41 * ↑D) ∧
+            |36 * ↑(UnitDistance.Full.lineNumber m) / (↑(UnitDistance.Full.dimension m) * √↑D) - 1| ≤ 3 / √↑D ∧
+              ∃ q,
+                UnitDistance.Plane.Placement q ∧
+                  (∀ (a b : Spec.Vertex (UnitDistance.Full.ceilRoot D) (UnitDistance.Full.Sites E m)),
+                      UnitDistance.Plane.dist2 (q a) (q b) = 1 ↔
+                        Spec.Adj (UnitDistance.Full.completeGrid E m) a b ∨
+                          Spec.Adj (UnitDistance.Full.completeGrid E m) b a) ∧
+                    (Finset.image q Finset.univ).card = 2 ^ UnitDistance.Full.dimension m ∧
+                      UnitDistance.Plane.General (Finset.image q Finset.univ) ∧
+                        UnitDistance.Plane.edges (Finset.image q Finset.univ) =
+                          UnitDistance.Full.lineNumber m * 2 ^ (UnitDistance.Full.dimension m - 9)
+'UnitDistance.SpanModel.class_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.collect_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.mask_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.mask_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.mask_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.mask_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.class_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.layer_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.letter_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.label_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.SpanModel.letter_sums {r : ℕ} {I : Type} {G : Grid r I} [Fintype I] [DecidableEq I]
+  {w : UnitDistance.SpanModel.W r I} (hw : w ∈ UnitDistance.SpanModel.H G) (i j : UnitDistance.Layer)
+  (x : UnitDistance.Letter) (hi : UnitDistance.Construction.letter i ≠ x) (hj : UnitDistance.Construction.letter j ≠ x)
+  {f : I → ℚ} (hf : UnitDistance.SpanModel.ByLetter G x f) :
+  (UnitDistance.SpanModel.letterSum G i f) w = (UnitDistance.SpanModel.letterSum G j f) w
+UnitDistance.SpanModel.label_sums {r : ℕ} {I : Type} {G : Grid r I} [Fintype I] [DecidableEq I]
+  {w : UnitDistance.SpanModel.W r I} (hw : w ∈ UnitDistance.SpanModel.H G) (k : Label r) (i j : UnitDistance.Layer)
+  {f : I → ℚ} (hf : UnitDistance.SpanModel.Outside G k f) :
+  (UnitDistance.SpanModel.labelSum G k i f) w = (UnitDistance.SpanModel.labelSum G k j f) w
+'UnitDistance.SpanModel.read_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.moment_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.moment_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.smul_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.raw_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.raw_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.rep_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.bit_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.diff_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.class_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.total_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.raw_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.bit_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.SpanModel.rep_injective {r : ℕ} {I : Type} [Fintype I] [DecidableEq I] (G : Grid r I) :
+  Function.Injective ⇑(UnitDistance.SpanModel.repMap G)
+UnitDistance.SpanModel.bit_difference {r : ℕ} {I : Type} [Fintype I] [DecidableEq I] (G : Grid r I)
+  (a b : Spec.Vertex r I) :
+  (UnitDistance.SpanModel.repMap G) (UnitDistance.SpanModel.binaryArray b - UnitDistance.SpanModel.binaryArray a) =
+    (layout G).edge a b
+'UnitDistance.SpanModel.cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.self_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.no_common_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.mask_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.Adj_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.mask_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.group_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.layer_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.same_of_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.SpanModel.coset_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.SpanModel.no_common_direction {r : ℕ} {I : Type} {a b c : Spec.Vertex r I} (S : Scheme r I (Label r))
+  (ba : b ≠ a) (ca : c ≠ a) (cb : c ≠ b) : UnitDistance.SpanModel.NoDirection (S.delta a b) (S.delta a c)
+UnitDistance.SpanModel.coset_exclusion {r : ℕ} {I : Type} {G : Grid r I} {a b c : Spec.Vertex r I} [DecidableEq I]
+  [Fintype I] (ab : UnitDistance.SpanModel.InCoset G a b) (ac : UnitDistance.SpanModel.InCoset G a c) (ba : b ≠ a)
+  (ca : c ≠ a) (cb : c ≠ b) :
+  ∃ s t,
+    (UnitDistance.SpanModel.repMap G) (UnitDistance.SpanModel.binaryArray b - UnitDistance.SpanModel.binaryArray a) s
+            t *
+          (UnitDistance.SpanModel.repMap G)
+            (UnitDistance.SpanModel.binaryArray c - UnitDistance.SpanModel.binaryArray a) t s -
+        (UnitDistance.SpanModel.repMap G) (UnitDistance.SpanModel.binaryArray c - UnitDistance.SpanModel.binaryArray a)
+            s t *
+          (UnitDistance.SpanModel.repMap G)
+            (UnitDistance.SpanModel.binaryArray b - UnitDistance.SpanModel.binaryArray a) t s ≠
+      0
+'UnitDistance.Cleared.sum_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.residual_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.residual_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.diagonal_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.two_roots_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cleared.root_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Cleared.diagonal_counts {I F : Type} [CommRing F] [Fintype I] [DecidableEq I] [IsDomain F] {x : I → F}
+  {f g : UnitDistance.Cleared.Rep I F} [Infinite F] (hx : Function.Injective x) (h : UnitDistance.Cleared.Swapped x f g)
+  (p : I) : f.base * (g.row p).a - g.base * (f.row p).a = 0
+UnitDistance.Cleared.root_counts {I F : Type} [CommRing F] [Fintype I] [DecidableEq I] [IsDomain F] {x : I → F}
+  {f : UnitDistance.Cleared.Rep I F} [CharZero F] (hx : Function.Injective x)
+  (nz : ¬∀ (i : I), UnitDistance.Cleared.Dead (f.row i)) (s : Finset I)
+  (hs : ∀ p ∈ s, UnitDistance.Cleared.Root x f p) :
+  s.card ≤ 3 ∧ (f.base = 0 → s.card ≤ 2) ∧ (f.base = 0 → (∀ (i : I), (f.row i).a = 0) → s.card ≤ 1)
+'UnitDistance.Cases.projected_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.wedge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.projected_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.aligned_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.aligned_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.total_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Cases.aligned_counts {I : Type} {r : ℕ} {f g : Data I} {v : UnitDistance.Vec K} [Fintype I] [DecidableEq I]
+  {G : Grid r I} (bad : UnitDistance.Cleared.Swapped G.x (G.rep f) (G.rep g))
+  (nc : UnitDistance.SpanModel.NoDirection f g) (hv : UnitDistance.active v) (s : Finset I)
+  (hs : ∀ p ∈ s, UnitDistance.active (xy f g p) ∧ Aligned f g v p) :
+  s.card ≤ 3 ∧
+    (UnitDistance.onLine v (UnitDistance.Cases.totals f g) → s.card ≤ 2) ∧
+      (UnitDistance.onLine v (UnitDistance.Cases.totals f g) →
+        (∀ (p : I), UnitDistance.onLine v (nn f g p)) → s.card ≤ 1)
+UnitDistance.Cases.total_direction {I : Type} {r : ℕ} {f g : Data I} [Fintype I] [DecidableEq I] {G : Grid r I}
+  (bad : UnitDistance.Cleared.Swapped G.x (G.rep f) (G.rep g)) (h : UnitDistance.active (UnitDistance.Cases.totals f g))
+  (p : I) : UnitDistance.onLine (UnitDistance.Cases.totals f g) (nn f g p)
+'UnitDistance.Cases.inactive_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.inactive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.part_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.group_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.live_in_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.group_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.layer_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.of_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Cases.of_coset {I : Type} {r : ℕ} {G : Grid r I} [Fintype I] [DecidableEq I] {a b c : Spec.Vertex r I}
+  (ab : UnitDistance.SpanModel.InCoset G a b) (ac : UnitDistance.SpanModel.InCoset G a c) (ba : b ≠ a) (ca : c ≠ a)
+  (cb : c ≠ b) (bad : (layout G).Flat a b c) : UnitDistance.Cases.Hyp G ((layout G).delta a b) ((layout G).delta a c)
+UnitDistance.Cases.Hyp.layer_line {I : Type} {r : ℕ} {G : Grid r I} {f g : Data I} [Fintype I] [DecidableEq I]
+  (h : UnitDistance.Cases.Hyp G f g) {p q : I} (ne : p ≠ q) (he : G.layer p = G.layer q)
+  (hp : UnitDistance.active (xy f g p)) (hq : UnitDistance.active (xy f g q)) (t : I) :
+  G.layer t = G.layer p → UnitDistance.onLine (xy f g p) (nn f g t)
+'UnitDistance.Cases.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.distinguish' does not depend on any axioms
+'UnitDistance.Cases.next_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.case_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.case_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.case_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.Hyp.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Cases.Hyp.case_two {I : Type} {r : ℕ} {G : Grid r I} {f g : Data I} {p : I} [Fintype I] [DecidableEq I]
+  (h : UnitDistance.Cases.Hyp G f g) (tot : ¬UnitDistance.active (UnitDistance.Cases.totals f g))
+  (np : UnitDistance.active (nn f g p)) : False
+UnitDistance.Cases.Hyp.single {I : Type} {r : ℕ} {G : Grid r I} {f g : Data I} {p q : I} [Fintype I] [DecidableEq I]
+  (h : UnitDistance.Cases.Hyp G f g) (he : G.layer p = G.layer q) (hp : UnitDistance.active (xy f g p))
+  (hq : UnitDistance.active (xy f g q)) : p = q
+'UnitDistance.Cases.every_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.one_site_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.paper_not_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Cases.paper_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.Cases.paper_exclusion {I : Type} {r : ℕ} [Fintype I] [DecidableEq I] {G : Grid r I}
+  {a b c : Spec.Vertex r I} (ab : UnitDistance.SpanModel.InCoset G a b) (ac : UnitDistance.SpanModel.InCoset G a c)
+  (ba : b ≠ a) (ca : c ≠ a) (cb : c ≠ b) :
+  ∃ s t,
+    (UnitDistance.SpanModel.repMap G) (UnitDistance.SpanModel.binaryArray b - UnitDistance.SpanModel.binaryArray a) s
+            t *
+          (UnitDistance.SpanModel.repMap G)
+            (UnitDistance.SpanModel.binaryArray c - UnitDistance.SpanModel.binaryArray a) t s -
+        (UnitDistance.SpanModel.repMap G) (UnitDistance.SpanModel.binaryArray c - UnitDistance.SpanModel.binaryArray a)
+            s t *
+          (UnitDistance.SpanModel.repMap G)
+            (UnitDistance.SpanModel.binaryArray b - UnitDistance.SpanModel.binaryArray a) t s ≠
+      0
+'UnitDistance.numbered_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.unitDistanceLowerBound_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitDistance.unitDistanceLowerBound_unfolded (n : ℕ) (hn : 2097152 ≤ n) :
+  ∃ s,
+    s.card = n ∧
+      (∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, b ≠ a → c ≠ a → c ≠ b → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) ∧
+        ∃ idx,
+          1 / 424673280 * ↑n * Real.log ↑n * √(Real.log (Real.log ↑n)) ≤
+            ↑(Fintype.card { e // ((↑e.2).1 - (↑e.1).1) ^ 2 + ((↑e.2).2 - (↑e.1).2) ^ 2 = 1 ∧ idx e.1 < idx e.2 })
+'UnitDistance.Constants.isFixed' does not depend on any axioms
+'UnitDistance.Constants.preserve' does not depend on any axioms
+'UnitDistance.Constants.reflect' does not depend on any axioms
+'UnitDistance.IsIndeterminate.powerNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.LocalData.head' does not depend on any axioms
+'UnitDistance.LocalData.nd' does not depend on any axioms
+'UnitDistance.LocalData.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.balanceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.cancel' does not depend on any axioms
+'UnitDistance.clearedCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.diagonal0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.diagonal1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.diagonal3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.evalMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.evalOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.evalPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.evalSpike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.gridData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.kill' does not depend on any axioms
+'UnitDistance.liftedShifts' depends on axioms: [propext, Quot.sound]
+'UnitDistance.mulNe' does not depend on any axioms
+'UnitDistance.onLineOfWedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.poleSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.rankStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.readI' depends on axioms: [propext, Quot.sound]
+'UnitDistance.readJ' depends on axioms: [propext, Quot.sound]
+'UnitDistance.recoverCoord' depends on axioms: [propext, Quot.sound]
+'UnitDistance.tailZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.totalCons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.wedgeFixed' does not depend on any axioms
+'UnitDistance.Paper.cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.avoids_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.count_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.count_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.exact_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.complete_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.sized_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitDistance.Paper.ratio_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
