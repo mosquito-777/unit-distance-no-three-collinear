@@ -1,0 +1,11 @@
+/.lake/
+/CHECK.current.txt
+/REPLAY.current.txt
+/graph.current.tsv*
+/routes.current.log
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+__pycache__/
+.DS_Store
